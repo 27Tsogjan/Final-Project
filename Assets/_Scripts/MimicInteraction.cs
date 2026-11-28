@@ -22,5 +22,8 @@ public class MimicInteraction : Interactable {
         if (mimic != null) {
             mimic.ActivateMimic();
         }
+
+        // Stop being an interactable once awake, so the prompt goes away
+        Destroy(this);
     }
 }

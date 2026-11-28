@@ -29,6 +29,10 @@ public class Collectible : MonoBehaviour
             return;
         }
 
+        if (pickupNotification == null) {
+            pickupNotification = PickupNotification.Instance;
+        }       
+
         if (pickupNotification != null && item != null) {
             pickupNotification.ShowNotification(item.name + " collected!");
         }

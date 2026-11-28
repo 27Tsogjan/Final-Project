@@ -13,15 +13,26 @@ public class TreasureChest : Interactable
 {
     [Header("Chest Settings")]
     public AudioClip treasureChestOpenSFX;
+    public float emptyDelay = 0.5f;   // seconds between opening and showing the empty chest
 
-    private bool isOpen = false;
+    [Header("Fallback sprites (only used if there is no Animator)")]
+    public Sprite openSprite;
+    public Sprite emptySprite;
 
     public FeedbackNotification feedbackNotification;
+
+    private bool isOpen = false;
+    private SpriteRenderer rend;
+    private Animator anim;
 
     private void Reset() {
         interactionMessage = "Press E to open";
     }
 
+    private void Start() {
+        rend = GetComponentInChildren<SpriteRenderer>();
+        anim = GetComponentInChildren<Animator>();
+    }
 
     public override void Interact() {
         // Prevent opening an already opened chest
@@ -29,28 +40,52 @@ public class TreasureChest : Interactable
             return;
         }
 
-        // Check if inventory exists
-        if (Inventory.Singleton == null) {
-        if (feedbackNotification != null) {
-            feedbackNotification.ShowMessage("Inventory unavailable.");
-        }
-            return;
+        if (feedbackNotification == null) {
+            feedbackNotification = FeedbackNotification.Instance;
         }
 
-        // Add a random item to inventory
-        if (Inventory.Singleton.SpawnInventoryItem()) {
-            isOpen = true;
-
-            // Play chest opening sound
-            if (SoundManager.Instance != null && treasureChestOpenSFX != null) {
-                SoundManager.Instance.Play(treasureChestOpenSFX);
+        // If there is an inventory, the item must fit. If not, the chest stays closed.
+        if (Inventory.Singleton != null) {
+            if (!Inventory.Singleton.SpawnInventoryItem()) {
+                if (feedbackNotification != null) {
+                    feedbackNotification.ShowMessage("Your inventory is full.");
+                }
+                return;
             }
         }
-
         else {
-            if (feedbackNotification != null) {
-                feedbackNotification.ShowMessage("Your inventory is full.");
-            }
+            Debug.LogWarning("TreasureChest: no Inventory in this scene, so no item was given.");
+        }
+
+        OpenChest();
+    }
+
+    private void OpenChest() {
+        isOpen = true;
+        interactionMessage = "Empty";
+
+        if (anim != null) {
+            anim.SetTrigger("Open");
+        }
+        else if (rend != null && openSprite != null) {
+            rend.sprite = openSprite;
+        }
+
+        if (SoundManager.Instance != null && treasureChestOpenSFX != null) {
+            SoundManager.Instance.Play(treasureChestOpenSFX);
+        }
+
+        StartCoroutine(ShowEmpty());
+    }
+
+    private IEnumerator ShowEmpty() {
+        yield return new WaitForSeconds(emptyDelay);
+
+        if (anim != null) {
+            anim.SetTrigger("Empty");
+        }
+        else if (rend != null && emptySprite != null) {
+            rend.sprite = emptySprite;
         }
     }
 }

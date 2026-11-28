@@ -9,20 +9,35 @@ using UnityEngine.UI;
 using TMPro;
 
 public class PickupNotification : MonoBehaviour {
+    public static PickupNotification Instance;
+
     public TMP_Text notificationText;
 
+    private void Awake() {
+        Instance = this;
+    }
+
     private void Start() {
-        notificationText.gameObject.SetActive(false);
+        if (notificationText != null) {
+            notificationText.gameObject.SetActive(false);
+        }
     }
 
     public void ShowNotification(string message) {
+        if (notificationText == null) {
+            return;
+        }
+
         notificationText.text = message;
         notificationText.gameObject.SetActive(true);
+
         CancelInvoke("HideNotification");
         Invoke("HideNotification", 2f);
     }
 
     private void HideNotification() {
-        notificationText.gameObject.SetActive(false);
+        if (notificationText != null) {
+            notificationText.gameObject.SetActive(false);
+        }
     }
 }

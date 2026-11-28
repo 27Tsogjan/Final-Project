@@ -19,6 +19,10 @@ public class GuardedCastleDoor : Interactable
     }
 
     public override void Interact() {
+        if (feedbackNotification == null) {
+            feedbackNotification = FeedbackNotification.Instance;
+        }
+
         Debug.Log("Door interacted. Guards remaining: " + GuardsRemaining());
 
         if (GuardsRemaining()) {

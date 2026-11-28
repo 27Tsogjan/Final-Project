@@ -6773,10 +6773,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 423497599786158192, guid: 69c4e34745dd0ea49b83db357b66339d, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 1621866006216845441, guid: 69c4e34745dd0ea49b83db357b66339d, type: 3}
       propertyPath: m_audioClip
       value: 
-      objectReference: {fileID: 8300000, guid: 8f4da28657dc7b24991e47007aa5e318, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1621866006216845441, guid: 69c4e34745dd0ea49b83db357b66339d, type: 3}
       propertyPath: m_PlayOnAwake
       value: 1

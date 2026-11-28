@@ -42,6 +42,10 @@ public class Door : Interactable
     }
 
     public override void Interact() {
+        if (feedbackNotification == null) {
+            feedbackNotification = FeedbackNotification.Instance;
+        }
+        
         // Needed for final boss door
         if (!isOpen && requiredKey != null && (Inventory.Singleton == null || !Inventory.Singleton.HasItem(requiredKey))) {
             if (feedbackNotification != null) {

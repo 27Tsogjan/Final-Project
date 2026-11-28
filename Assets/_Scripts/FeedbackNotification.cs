@@ -12,13 +12,25 @@ using TMPro;
 
 public class FeedbackNotification : MonoBehaviour
 {
+    public static FeedbackNotification Instance;
+
     public TMP_Text notificationText;
 
+    private void Awake() {
+        Instance = this;
+    }
+
     private void Start() {
-        notificationText.gameObject.SetActive(false);
+        if (notificationText != null) {
+            notificationText.gameObject.SetActive(false);
+        }
     }
 
     public void ShowMessage(string message) {
+        if (notificationText == null) {
+            return;
+        }
+
         notificationText.text = message;
         notificationText.gameObject.SetActive(true);
 
@@ -27,7 +39,8 @@ public class FeedbackNotification : MonoBehaviour
     }
 
     private void HideMessage() {
-        notificationText.gameObject.SetActive(false);
+        if (notificationText != null) {
+            notificationText.gameObject.SetActive(false);
+        }
     }
-
 }

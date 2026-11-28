@@ -109,8 +109,8 @@ public class MonsterGrenade : MonoBehaviour {
     }
 
     private void Detonate() {
-        if (audioSource != null && explosionSound != null) {
-            audioSource.PlayOneShot(explosionSound);
+        if (SoundManager.Instance != null && explosionSound != null) {
+          SoundManager.Instance.Play(explosionSound);
         }
 
         Collider[] hits = Physics.OverlapSphere(transform.position, explosionRadius);
