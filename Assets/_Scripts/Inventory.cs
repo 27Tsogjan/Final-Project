@@ -23,6 +23,7 @@ public class Inventory : MonoBehaviour
 {
     public static Inventory Singleton;
     public static InventoryItem carriedItem;
+    public Item LastSpawnedItem { get; private set; }
 
     [SerializeField] InventorySlot[] inventorySlots;
     [SerializeField] Transform draggablesTransform;
@@ -84,6 +85,7 @@ public class Inventory : MonoBehaviour
             // Check if the slot is empty
             if (inventorySlots[i].myItem == null && inventorySlots[i].myTag == SlotTag.None) {
                 Instantiate(itemPrefab, inventorySlots[i].transform).Initialize(_item, inventorySlots[i]);
+                LastSpawnedItem = _item;
                 return true;
             }
         }

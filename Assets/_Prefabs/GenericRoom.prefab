@@ -416,6 +416,9 @@ MonoBehaviour:
   - {fileID: 5691033394162834312, guid: 3c46c5299658d244c8c214e533e0f443, type: 3}
   - {fileID: 4642984205179549362, guid: 5f9daae9ec5b49242a1e1e8786f0b26d, type: 3}
   - {fileID: 6552559068713009106, guid: 95200f36b53b68d4e99a6550f10c90ac, type: 3}
+  - {fileID: 7850508520738540721, guid: 681672e75b8e9224890d3a4b952e9221, type: 3}
+  - {fileID: 7850508520738540721, guid: 681672e75b8e9224890d3a4b952e9221, type: 3}
+  - {fileID: 7999097510945038772, guid: 1217fc146ec6e8f4f9f18dfc586ad8dc, type: 3}
   minSpawns: 3
   maxSpawns: 5
   areaCenter: {x: 0, y: 0}

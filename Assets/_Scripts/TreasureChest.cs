@@ -44,13 +44,16 @@ public class TreasureChest : Interactable
             feedbackNotification = FeedbackNotification.Instance;
         }
 
-        // If there is an inventory, the item must fit. If not, the chest stays closed.
         if (Inventory.Singleton != null) {
             if (!Inventory.Singleton.SpawnInventoryItem()) {
                 if (feedbackNotification != null) {
                     feedbackNotification.ShowMessage("Your inventory is full.");
                 }
                 return;
+            }
+
+            if (PickupNotification.Instance != null && Inventory.Singleton.LastSpawnedItem != null) {
+                PickupNotification.Instance.ShowNotification("Received " + Inventory.Singleton.LastSpawnedItem.name + "!");
             }
         }
         else {

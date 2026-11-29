@@ -11,6 +11,10 @@ GameObject:
   - component: {fileID: 4309441045581582619}
   - component: {fileID: 4309441045581582620}
   - component: {fileID: 4309441045581582621}
+  - component: {fileID: 28541054346574415}
+  - component: {fileID: 5761933966099296175}
+  - component: {fileID: -2306644745634746546}
+  - component: {fileID: 819749312929395739}
   m_Layer: 0
   m_Name: big_demon_idle_anim_f0
   m_TagString: Untagged
@@ -106,3 +110,98 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!65 &28541054346574415
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4309441045581582622}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1.5, y: 2, z: 0.2}
+  m_Center: {x: 0, y: -0.25, z: 0}
+--- !u!54 &5761933966099296175
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4309441045581582622}
+  serializedVersion: 2
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 120
+  m_CollisionDetection: 0
+--- !u!114 &-2306644745634746546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4309441045581582622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 404e559ea3d5e459492dcf6f99136eb0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 20
+  speed: 0
+  g: 0
+  healthBar: {fileID: 0}
+  pointA: {fileID: 0}
+  pointB: {fileID: 0}
+  player: {fileID: 0}
+  acidDamage: 2
+  acidRange: 5
+  acidCooldown: 2
+  acidProjectileSpeed: 3
+  _acidBlob: {fileID: 0}
+  slamDamage: 3
+  slamRange: 1.25
+  slamRadius: 1.5
+  slamCooldown: 5
+  meleeDamage: 2
+  meleeRange: 0.8
+  meleeCooldown: 1.5
+  biteDamage: 3
+  biteRange: 0.8
+  biteCooldown: 4
+  _grenade: {fileID: 4356927579339891448, guid: e4662be7f30e332499903b6da8f7a559, type: 3}
+  grenadeRange: 5
+  grenadeCooldown: 6
+  iceRange: 5
+  iceCooldown: 8
+  iceProjectilePrefab: {fileID: 0}
+  iceFirePoint: {fileID: 0}
+  audioSource: {fileID: 0}
+  acidSound: {fileID: 0}
+  meleeSound: {fileID: 0}
+  biteSound: {fileID: 0}
+  groundSlamSound: {fileID: 0}
+  grenadeSound: {fileID: 0}
+  iceSound: {fileID: 0}
+--- !u!114 &819749312929395739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4309441045581582622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85b250b3d9fb346139c43d344fa5f194, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  interactionMessage: Press E to talk
+  npcName: 
+  dialogue: 
+  npcManager: {fileID: 0}
+  requiredKey: {fileID: 11400000, guid: 62e585debfc36224e87eeb580fcbdbbc, type: 2}
+  objectiveTracker: {fileID: 0}
