@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 3145416381910293557}
   - component: {fileID: 2178568457328617825}
   - component: {fileID: 3771295558823080799}
-  - component: {fileID: -1798649124426561819}
   m_Layer: 0
   m_Name: free_pixel_16_woods_30
   m_TagString: Untagged
@@ -99,19 +98,3 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 0.25, y: 0.31, z: 0.2}
   m_Center: {x: 0, y: 0.05, z: 0}
---- !u!54 &-1798649124426561819
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8810389703915584269}
-  serializedVersion: 2
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_UseGravity: 0
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
