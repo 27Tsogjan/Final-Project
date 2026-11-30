@@ -23,7 +23,7 @@ public class DialogueManager : MonoBehaviour
     public float characterDelay = 0.1f;
     public float punctuationDelay = 0.5f;
 
-    public int maxWords = 20;                   // placeholder
+    public int maxWords = 35;
 
     public bool moveNext;
     public GameObject moveNextButton;
