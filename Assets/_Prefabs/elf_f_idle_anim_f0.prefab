@@ -170,7 +170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 757b68503674948fca7a4620be7e310d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 10
+  health: 100
   damageCooldown: 0.5
   healthBar: {fileID: 0}
   maxHealth: 10
@@ -216,8 +216,8 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 0.7, y: 0.25, z: 0.2}
-  m_Center: {x: 0, y: -0.8, z: 0}
+  m_Size: {x: 0.7, y: 0.5, z: 0.2}
+  m_Center: {x: 0, y: -0.6, z: 0}
 --- !u!114 &7603065892259229648
 MonoBehaviour:
   m_ObjectHideFlags: 0
