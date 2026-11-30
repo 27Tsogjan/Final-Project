@@ -29,6 +29,13 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     // Health bar
     private void Start() {
+        if (healthBar == null) {
+            GameObject barObject = GameObject.Find("PlayerHealthBar");
+            if (barObject != null) {
+                healthBar = barObject.GetComponent<Slider>();
+            }
+        }
+        
         baseMaxHealth = maxHealth;
 
         // Character has no equipment with health bonus at start of game

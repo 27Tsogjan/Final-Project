@@ -18,11 +18,22 @@ public class LoadCharacters : MonoBehaviour
     public Transform spawnPoint;
     public TMP_Text label;
 
+    // For character portrait next to player health bar
+    [SerializeField] private GameObject knightPortrait;
+    [SerializeField] private GameObject archerPortrait;
+
     void Start() {
         int selectedCharacter = PlayerPrefs.GetInt("selectedCharacter", 0);
-
+        Debug.Log("Selected character index: " + selectedCharacter);
+        Debug.Log("Selected prefab: " + characterPrefabs[selectedCharacter].name);
+        knightPortrait.SetActive(selectedCharacter == 0);
+        archerPortrait.SetActive(selectedCharacter == 1);
+        
         GameObject prefab = characterPrefabs[selectedCharacter];
         GameObject clone = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
+        clone.SetActive(true);
+        Debug.Log("Archer spawned at: " + clone.transform.position);
+        Debug.Log("Archer active: " + clone.activeInHierarchy);
         
         if (label != null) {
             label.text = prefab.name;

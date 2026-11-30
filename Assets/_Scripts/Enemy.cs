@@ -54,6 +54,7 @@ public abstract class Enemy : MonoBehaviour, IDamageable
 
     protected void Start() {
         Init();
+        Debug.Log(gameObject.name + " | Health: " + health + " | Health Bar assigned: " + (healthBar != null));
 
         maxHealth = health;
 
