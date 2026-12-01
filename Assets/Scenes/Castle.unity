@@ -403,6 +403,7 @@ GameObject:
   - component: {fileID: 323057288}
   - component: {fileID: 323057290}
   - component: {fileID: 323057289}
+  - component: {fileID: 323057291}
   m_Layer: 0
   m_Name: MenuManager
   m_TagString: Untagged
@@ -456,6 +457,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pauseMenu: {fileID: 757613403}
   buttonClickSFX: {fileID: 8300000, guid: cd7b383f7b2a33e4ab9998acf6a28acf, type: 3}
+--- !u!114 &323057291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 323057287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 392affef4743e49d6adcd224ab9b8578, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buttonClickSFX: {fileID: 8300000, guid: cd7b383f7b2a33e4ab9998acf6a28acf, type: 3}
+  winScreenMusic: {fileID: 0}
 --- !u!1 &448151731
 GameObject:
   m_ObjectHideFlags: 0
