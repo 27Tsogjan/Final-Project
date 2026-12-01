@@ -51,6 +51,6 @@ public class CharacterSelection : MonoBehaviour
     public void StartGame() {
         SoundManager.Instance.Play(buttonClickSFX);
         PlayerPrefs.SetInt("selectedCharacter", selectedCharacter);
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene(2);
     }
 }
