@@ -1,65 +1,58 @@
 /*  InventorySlot.cs
-    Item slots in inventory.
+    Displays one selectable item row in the inventory list.
 
-    Audio file:
-        dropSFX
-
-    Reference:
-    Big and Crispy. "Inventory System | Unity Tutorial." YouTube.
-    https://www.youtube.com/watch?v=-IPjFSWeyrg
-
-    Adapted for this game project.
+    System is inspired by Final Fantasy VII Rebirth
 */
 
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
-public class InventorySlot : MonoBehaviour, IPointerClickHandler
+public class InventorySlot : MonoBehaviour
 {
-    public InventoryItem myItem { get; set; }
+    [Header("Row Display")]
+    [SerializeField] private Image itemIcon;
+    [SerializeField] private Text itemNameText;
+    [SerializeField] private Text quantityText;
 
-    public SlotTag myTag;
+    private InventoryItem myItem;
+    private InventoryToggle inventoryMenu;
 
-    public void OnPointerClick(PointerEventData eventData) {
-        if (Inventory.carriedItem == null) {
-            return;
+    public void Initialize(InventoryItem item, InventoryToggle menu) {
+        myItem = item;
+        inventoryMenu = menu;
+
+        Button button = GetComponent<Button>();
+
+        if (button != null) {
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(SelectItem);
         }
 
-        // Slot already contains something
-        if (myItem != null) {
-            return;
-        }
-
-        if (myTag != SlotTag.None && Inventory.carriedItem.myItem.itemTag != myTag) {
-            return;
-        }
-
-        SetItem(Inventory.carriedItem); 
+        UpdateDisplay();
     }
 
-    public void SetItem(InventoryItem item) {
-        Inventory.carriedItem = null;
-
-        // Reset old slot
-        if (item.activeSlot != null) {
-            item.activeSlot.myItem = null;
+    private void UpdateDisplay() {
+        if (myItem == null || myItem.myItem == null) {
+            return;
         }
 
-        // Set current slot
-        myItem = item;
-        myItem.activeSlot = this;
-        myItem.transform.SetParent(transform);
-        myItem.canvasGroup.blocksRaycasts = true;
-
-        if (myTag != SlotTag.None) {
-            Inventory.Singleton.EquipEquipment(myTag, myItem);
+        if (itemIcon != null) {
+            itemIcon.sprite = myItem.myItem.sprite;
+            itemIcon.enabled = myItem.myItem.sprite != null;
         }
 
-        // Unsure if you'll add this SFX
-        if (SoundManager.Instance != null && Inventory.Singleton.dropSFX != null) {
-            SoundManager.Instance.Play(Inventory.Singleton.dropSFX);
+        if (itemNameText != null) {
+            itemNameText.text = myItem.myItem.name;
+        }
+
+        if (quantityText != null) {
+            quantityText.text = myItem.quantity.ToString();
+        }
+    }
+
+    private void SelectItem() {
+        if (inventoryMenu != null && myItem != null) {
+            inventoryMenu.SelectItem(myItem);
         }
     }
 }

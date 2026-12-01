@@ -1,20 +1,9 @@
 /*  Inventory.cs
-    Item inventory management.
+    Manages inventory items, item stacks, gold, and equipment.
 
-    Audio files:
-        dragSFX
-        dropSFX
-        equipSFX
-        unequipSFX
-
-    Reference:
-    Big and Crispy. "Inventory System | Unity Tutorial." YouTube.
-    https://www.youtube.com/watch?v=-IPjFSWeyrg
-
-    Adapted for this game project.
+    System is inspired by Final Fantasy VII Rebirth
 */
 
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,70 +11,140 @@ using UnityEngine.UI;
 public class Inventory : MonoBehaviour
 {
     public static Inventory Singleton;
-    public static InventoryItem carriedItem;
-    public Item LastSpawnedItem { get; private set; }
+    public static CharacterClass CurrentCharacter { get; private set; } = CharacterClass.Knight;
 
-    [SerializeField] InventorySlot[] inventorySlots;
-    [SerializeField] Transform draggablesTransform;
-    [SerializeField] InventoryItem itemPrefab;
+    [Header("Inventory")]
+    [SerializeField] private int maxItemStacks = 12;
 
     [Header("Item List")]
-    [SerializeField] Item [] items;
+    [SerializeField] private Item[] items;
 
     [Header("Debug")]
-    [SerializeField] Button giveItemBtn;
+    [SerializeField] private Button giveItemBtn;
 
     [Header("Inventory Audio")]
     public AudioClip equipSFX;
     public AudioClip unequipSFX;
-    public AudioClip dragSFX;
-    public AudioClip dropSFX; 
 
-    [Header("Equipment")]
+    [Header("Equipment Points")]
     public Transform headEquipmentPoint;
     public Transform chestEquipmentPoint;
     public Transform shieldEquipmentPoint;
+    public Transform weaponEquipmentPoint;
 
-    private GameObject equippedHead;
-    private GameObject equippedChest;
-    private GameObject equippedShield;
+    private List<InventoryItem> inventoryItems = new List<InventoryItem>();
 
-    private Transform equipmentPoint;
-    private GameObject equippedObject;
+    private Dictionary<SlotTag, Item> equippedItems = new Dictionary<SlotTag, Item>();
+    private Dictionary<SlotTag, GameObject> equippedObjects = new Dictionary<SlotTag, GameObject>();
 
+    public Item LastSpawnedItem { get; private set; }
+
+    public int gold;
     public int totalDefense;
     public int totalAttack;
     public int totalHealth;
 
-    private Item equippedHeadItem;
-    private Item equippedChestItem;
-    private Item equippedShieldItem;
-
-    void Awake() {
+    private void Awake() {
         Singleton = this;
-        
+
         if (giveItemBtn != null) {
             giveItemBtn.onClick.AddListener(delegate { SpawnInventoryItem(); });
         }
     }
 
+    // Tells the inventory which character was picked (0 = Knight, 1 = Archer)
+    public static void SetCharacter(int characterIndex) {
+        CurrentCharacter = characterIndex == 1 ? CharacterClass.Archer : CharacterClass.Knight;
+    }
+
+    // Items marked Any can be used by everyone, otherwise the class must match
+    public static bool IsUsableByCurrentCharacter(Item item) {
+        return item != null &&
+            (item.usableBy == CharacterClass.Any || item.usableBy == CurrentCharacter);
+    }
+
     public bool SpawnInventoryItem(Item item = null) {
-        Item _item = item;
-        if (_item == null) {
+        Item selectedItem = item;
+
+        if (selectedItem == null) {
             if (items == null || items.Length == 0) {
                 Debug.LogWarning("No items assigned to the inventory item list.");
                 return false;
             }
-            
-            int random = Random.Range(0, items.Length);
-            _item = items[random];
+
+            // Only roll items the current character can actually use
+            List<Item> pool = new List<Item>();
+
+            foreach (Item candidate in items) {
+                if (IsUsableByCurrentCharacter(candidate)) {
+                    pool.Add(candidate);
+                }
+            }
+
+            if (pool.Count == 0) {
+                Debug.LogWarning("No items in the list can be used by " + CurrentCharacter);
+                return false;
+            }
+
+            selectedItem = pool[Random.Range(0, pool.Count)];
+        }
+        else if (!IsUsableByCurrentCharacter(selectedItem)) {
+            Debug.Log("Blocked " + selectedItem.name + ": can't be used by " + CurrentCharacter);
+            return false;
         }
 
-        for (int i = 0; i < inventorySlots.Length; i++) {
-            // Check if the slot is empty
-            if (inventorySlots[i].myItem == null && inventorySlots[i].myTag == SlotTag.None) {
-                Instantiate(itemPrefab, inventorySlots[i].transform).Initialize(_item, inventorySlots[i]);
-                LastSpawnedItem = _item;
+        bool added = AddItem(selectedItem);
+
+        if (added) {
+            LastSpawnedItem = selectedItem;
+        }
+
+        return added;
+    }
+
+    public bool AddItem(Item item, int amount = 1) {
+        if (item == null || amount <= 0) {
+            return false;
+        }
+
+        // Last line of defense: nothing can add the wrong class's gear
+        if (!IsUsableByCurrentCharacter(item)) {
+            Debug.Log("Blocked " + item.name + ": can't be used by " + CurrentCharacter);
+            return false;
+        }
+
+        if (item.itemType == ItemType.Coin) {
+            gold += item.goldValue * amount;
+            RefreshMenu();
+            return true;
+        }
+
+        foreach (InventoryItem stack in inventoryItems) {
+            if (stack.myItem == item) {
+                stack.quantity += amount;
+                RefreshMenu();
+                return true;
+            }
+        }
+
+        if (inventoryItems.Count >= maxItemStacks) {
+            Debug.Log("Inventory is full.");
+            return false;
+        }
+
+        inventoryItems.Add(new InventoryItem(item, amount));
+
+        RefreshMenu();
+        return true;
+    }
+
+    public bool HasItem(Item item) {
+        if (item == null) {
+            return false;
+        }
+
+        foreach (InventoryItem stack in inventoryItems) {
+            if (stack.myItem == item && stack.quantity > 0) {
                 return true;
             }
         }
@@ -93,160 +152,131 @@ public class Inventory : MonoBehaviour
         return false;
     }
 
-    void Update() {
-        if (carriedItem != null) {
-            carriedItem.transform.position = Input.mousePosition;
-        }
+    public List<InventoryItem> GetItems() {
+        return inventoryItems;
     }
 
-    public void SetCarriedItem(InventoryItem item) {
-        InventorySlot oldSlot = item.activeSlot;
-        InventoryItem swapItem = carriedItem;
-
-        // Carried item must be allowed in the slot we're swapping with
-        if (swapItem != null && oldSlot.myTag != SlotTag.None &&
-            oldSlot.myTag != swapItem.myItem.itemTag) {
+    public void RemoveItem(InventoryItem stack, int amount = 1) {
+        if (stack == null || amount <= 0) {
             return;
         }
 
-        // Picking up from an equipment slot unequips it
-        if (oldSlot.myTag != SlotTag.None) {
-            EquipEquipment(oldSlot.myTag, null);
+        stack.quantity -= amount;
+
+        if (stack.quantity <= 0) {
+            inventoryItems.Remove(stack);
         }
 
-        // Detach the clicked item from its slot
-        oldSlot.myItem = null;
-        item.activeSlot = null;
-
-        // Drop the previously carried item into the vacated slot (equips it if needed)
-        if (swapItem != null) {
-            oldSlot.SetItem(swapItem);   // sets carriedItem to null
-        }
-
-        if (SoundManager.Instance != null && dragSFX != null) {
-            SoundManager.Instance.Play(dragSFX);
-        }
-
-        carriedItem = item;
-        carriedItem.canvasGroup.blocksRaycasts = false;
-        item.transform.SetParent(draggablesTransform);
+        RefreshMenu();
     }
 
-    public void EquipEquipment(SlotTag tag, InventoryItem item = null) {
-        if (tag == SlotTag.Head) {
-            if (item != null) {
-                equippedHeadItem = item.myItem;
-            }
-            else {
-                equippedHeadItem = null;
-            }
+    public bool UseItem(InventoryItem stack) {
+        if (stack == null || stack.myItem == null) {
+            return false;
         }
 
-        if (tag == SlotTag.Chest) {
-            if (item != null) {
-                equippedChestItem = item.myItem;
+        if (stack.myItem.itemType == ItemType.HealthPotion) {
+            PlayerHealth playerHealth = FindObjectOfType<PlayerHealth>();
+
+            if (playerHealth == null ||
+                !playerHealth.RestoreHealth(stack.myItem.healthRestore)) {
+                return false;
             }
-            else {
-                equippedChestItem = null;
+
+            RemoveItem(stack);
+
+            MidBoss midBoss = FindObjectOfType<MidBoss>();
+
+            if (midBoss != null) {
+                midBoss.TryAwardBossKey();
             }
+
+            return true;
         }
 
-        if (tag == SlotTag.Shield) {
-            if (item != null) {
-                equippedShieldItem = item.myItem;
-            }
-            else {
-                equippedShieldItem = null;
-            }
+        return false;
+    }
+
+    public bool EquipItem(InventoryItem stack) {
+        if (stack == null || stack.myItem == null) {
+            return false;
         }
 
-        switch (tag) {
-            case SlotTag.Head:
-                equipmentPoint = headEquipmentPoint;
-                equippedObject = equippedHead;
-                break;
+        Item item = stack.myItem;
+        SlotTag tag = item.itemTag;
 
-            case SlotTag.Chest:
-                equipmentPoint = chestEquipmentPoint;
-                equippedObject = equippedChest;
-                break;
-
-            case SlotTag.Shield:
-                equipmentPoint = shieldEquipmentPoint;
-                equippedObject = equippedShield;
-                break;
-
-            default:
-                return;
+        if (item.itemType != ItemType.Equipment || tag == SlotTag.None) {
+            return false;
         }
+
+        if (!IsUsableByCurrentCharacter(item)) {
+            Debug.Log(item.name + " can't be equipped by " + CurrentCharacter);
+            return false;
+        }
+
+        Transform equipmentPoint = GetEquipmentPoint(tag);
 
         if (equipmentPoint == null) {
-            Debug.LogWarning("No equipment attachment point assigned for " + tag);
-            return;
+            Debug.LogWarning("No equipment point assigned for " + tag);
+            return false;
         }
 
-        if (equippedObject != null) {
-            Destroy(equippedObject);
-        }
+        if (equippedItems.ContainsKey(tag)) {
+            Item previousItem = equippedItems[tag];
 
-        if (item == null || item.myItem.equipmentPrefab == null) {
-            if (tag == SlotTag.Head) {
-                equippedHead = null;
+            if (!AddItem(previousItem)) {
+                return false;
             }
 
-            if (tag == SlotTag.Chest) {
-                equippedChest = null;
+            if (equippedObjects.ContainsKey(tag) && equippedObjects[tag] != null) {
+                Destroy(equippedObjects[tag]);
             }
 
-            if (tag == SlotTag.Shield) {
-                equippedShield = null;
-            }
-
-            UpdateEquipmentStats();
-
-            // Unsure if you will add these SFX
-            if (item == null && SoundManager.Instance != null && unequipSFX != null) {
-                SoundManager.Instance.Play(unequipSFX);
-            }
-
-            return;
+            equippedItems.Remove(tag);
+            equippedObjects.Remove(tag);
         }
 
-        GameObject newEquipment = Instantiate(item.myItem.equipmentPrefab, equipmentPoint.position, equipmentPoint.rotation, equipmentPoint);
-        if (tag == SlotTag.Head) {
-            equippedHead = newEquipment;
+        GameObject newEquipment = null;
+
+        if (item.equipmentPrefab != null) {
+            newEquipment = Instantiate(
+                item.equipmentPrefab,
+                equipmentPoint.position,
+                equipmentPoint.rotation,
+                equipmentPoint
+            );
         }
 
-        if (tag == SlotTag.Chest) {
-            equippedChest = newEquipment;
-        }
+        equippedItems[tag] = item;
+        equippedObjects[tag] = newEquipment;
 
-        if (tag == SlotTag.Shield) {
-            equippedShield = newEquipment;
-        }
-
+        RemoveItem(stack);
         UpdateEquipmentStats();
 
         if (SoundManager.Instance != null && equipSFX != null) {
             SoundManager.Instance.Play(equipSFX);
         }
-        
-        Debug.Log("Equipped " + item.myItem.name + " on " + tag);
+
+        return true;
     }
 
-    // Check if player has a specific item
-    public bool HasItem(Item item) {
-        if (carriedItem != null && carriedItem.myItem == item) {
-            return true;
-        }
+    private Transform GetEquipmentPoint(SlotTag tag) {
+        switch (tag) {
+            case SlotTag.Head:
+                return headEquipmentPoint;
 
-        foreach (InventorySlot slot in inventorySlots) {
-            if (slot.myItem != null && slot.myItem.myItem == item) {
-                return true;
-            }
-        }
+            case SlotTag.Chest:
+                return chestEquipmentPoint;
 
-        return false;
+            case SlotTag.Shield:
+                return shieldEquipmentPoint;
+
+            case SlotTag.Weapon:
+                return weaponEquipmentPoint;
+
+            default:
+                return null;
+        }
     }
 
     public void UpdateEquipmentStats() {
@@ -254,9 +284,15 @@ public class Inventory : MonoBehaviour
         totalAttack = 0;
         totalHealth = 0;
 
-        AddStats(equippedHeadItem);
-        AddStats(equippedChestItem);
-        AddStats(equippedShieldItem);
+        foreach (Item item in equippedItems.Values) {
+            if (item == null) {
+                continue;
+            }
+
+            totalDefense += item.defenseBonus;
+            totalAttack += item.attackBonus;
+            totalHealth += item.healthBonus;
+        }
 
         PlayerHealth playerHealth = FindObjectOfType<PlayerHealth>();
 
@@ -265,13 +301,11 @@ public class Inventory : MonoBehaviour
         }
     }
 
-private void AddStats(Item item) {
-    if (item == null) {
-        return;
-    }
+    private void RefreshMenu() {
+        InventoryToggle menu = FindObjectOfType<InventoryToggle>();
 
-    totalDefense += item.defenseBonus;
-    totalAttack += item.attackBonus;
-    totalHealth += item.healthBonus;
+        if (menu != null) {
+            menu.RefreshInventory();
+        }
     }
 }

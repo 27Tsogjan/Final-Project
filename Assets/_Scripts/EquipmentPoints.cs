@@ -12,4 +12,5 @@ public class EquipmentPoints : MonoBehaviour
     public Transform headEquipmentPoint;
     public Transform chestEquipmentPoint;
     public Transform shieldEquipmentPoint;
+    public Transform weaponEquipmentPoint;
 }

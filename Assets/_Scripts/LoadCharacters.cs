@@ -24,11 +24,13 @@ public class LoadCharacters : MonoBehaviour
 
     void Start() {
         int selectedCharacter = PlayerPrefs.GetInt("selectedCharacter", 0);
+        Inventory.SetCharacter(selectedCharacter);
+
         Debug.Log("Selected character index: " + selectedCharacter);
         Debug.Log("Selected prefab: " + characterPrefabs[selectedCharacter].name);
         knightPortrait.SetActive(selectedCharacter == 0);
         archerPortrait.SetActive(selectedCharacter == 1);
-        
+
         GameObject prefab = characterPrefabs[selectedCharacter];
         GameObject clone = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
         clone.SetActive(true);
@@ -50,8 +52,9 @@ public class LoadCharacters : MonoBehaviour
             Inventory.Singleton.headEquipmentPoint = points.headEquipmentPoint;
             Inventory.Singleton.chestEquipmentPoint = points.chestEquipmentPoint;
             Inventory.Singleton.shieldEquipmentPoint = points.shieldEquipmentPoint;
+            Inventory.Singleton.weaponEquipmentPoint = points.weaponEquipmentPoint;
         }
-
+        
         PlayerInteraction pi = clone.GetComponent<PlayerInteraction>();
         if (pi != null) {
             pi.interactionPrompt = FindObjectOfType<InteractionPrompt>();
