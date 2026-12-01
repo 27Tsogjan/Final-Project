@@ -141,6 +141,54 @@ public static class ItemCreator
 
         Debug.Log("Inventory Items list now holds " + guids.Length + " items. Save the scene with Ctrl/Cmd+S.");
     }
+    
+    [MenuItem("Tools/Items/Populate Shop Equipment")]
+    public static void PopulateShopEquipment() {
+        ShopMenu shopMenu = Object.FindObjectOfType<ShopMenu>();
+
+        if (shopMenu == null) {
+            Debug.LogWarning("No ShopMenu found in the open scene.");
+            return;
+        }
+
+        string[] guids = AssetDatabase.FindAssets("t:Item", new[] { RootFolder });
+
+        System.Collections.Generic.List<Item> equipmentItems =
+            new System.Collections.Generic.List<Item>();
+
+        foreach (string guid in guids) {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            Item item = AssetDatabase.LoadAssetAtPath<Item>(path);
+
+            if (item != null && item.itemType == ItemType.Equipment) {
+                equipmentItems.Add(item);
+            }
+        }
+
+        equipmentItems.Sort((a, b) => string.Compare(a.name, b.name));
+
+        SerializedObject serialized = new SerializedObject(shopMenu);
+        SerializedProperty shopList = serialized.FindProperty("shopItems");
+
+        if (shopList == null) {
+            Debug.LogError("ShopMenu is missing the shopItems array.");
+            return;
+        }
+
+        shopList.arraySize = equipmentItems.Count;
+
+        for (int i = 0; i < equipmentItems.Count; i++) {
+            shopList.GetArrayElementAtIndex(i).objectReferenceValue = equipmentItems[i];
+        }
+
+        serialized.ApplyModifiedProperties();
+
+        EditorUtility.SetDirty(shopMenu);
+        EditorSceneManager.MarkSceneDirty(shopMenu.gameObject.scene);
+
+        Debug.Log("Shop populated with " + equipmentItems.Count + " equipment items. Save the scene.");
+    }
+
 
     private static void EnsureFolder(string path) {
         if (AssetDatabase.IsValidFolder(path)) {

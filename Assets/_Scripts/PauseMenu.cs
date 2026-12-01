@@ -21,6 +21,14 @@ public class PauseMenu : MonoBehaviour
     public GameObject pauseMenu;
     public AudioClip buttonClickSFX;
 
+    [SerializeField] private InventoryToggle inventoryToggle;
+
+    public bool IsPauseMenuOpen {
+        get {
+            return pauseMenu != null && pauseMenu.activeSelf;
+        }
+    }
+
     private void PlayButtonSound() {
         if (SoundManager.Instance != null && buttonClickSFX != null) {
             SoundManager.Instance.Play(buttonClickSFX);
@@ -38,7 +46,13 @@ public class PauseMenu : MonoBehaviour
         PlayButtonSound();
 
         pauseMenu.SetActive(false);
-        Time.timeScale = 1f;
+
+        if (inventoryToggle != null && inventoryToggle.IsInventoryOpen) {
+            Time.timeScale = 0f;
+        }
+        else {
+            Time.timeScale = 1f;
+        }
     }
 
     public void LoadRestart() {

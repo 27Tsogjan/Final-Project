@@ -152,6 +152,24 @@ public class Inventory : MonoBehaviour
         return false;
     }
 
+    public bool CanAddItem(Item item) {
+        if (item == null || !IsUsableByCurrentCharacter(item)) {
+            return false;
+        }
+
+        if (item.itemType == ItemType.Coin) {
+            return true;
+        }
+
+        foreach (InventoryItem stack in inventoryItems) {
+            if (stack.myItem == item) {
+                return true;
+            }
+        }
+
+        return inventoryItems.Count < maxItemStacks;
+    }
+
     public List<InventoryItem> GetItems() {
         return inventoryItems;
     }

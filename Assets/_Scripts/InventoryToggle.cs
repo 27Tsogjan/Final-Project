@@ -1,20 +1,28 @@
 /*  InventoryToggle.cs
     Controls the inventory menu and its item list.
+    Pauses the game while the menu is open.
 
     System is inspired by Final Fantasy VII Rebirth
 */
 
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
-using UnityEngine.EventSystems;
 
 public class InventoryToggle : MonoBehaviour
 {
+    // Other scripts can check this to ignore input or block other menus while the inventory is open
+    public static bool IsOpen { get; private set; }
+
+
+    // Kept so PauseMenu.cs and any other script using the older name still compile
+    public bool IsInventoryOpen { get { return IsOpen; } }
+
     [Header("Menu")]
     public Canvas inventoryCanvas;
     public KeyCode toggleKey = KeyCode.I;
     public bool startOpen = false;
+    public bool pauseGameWhenOpen = true;
+    public bool useNumberKeys = true;
 
     [Header("Item List")]
     [SerializeField] private Transform itemListParent;
@@ -43,12 +51,9 @@ public class InventoryToggle : MonoBehaviour
 
     private ItemCategory currentCategory = ItemCategory.Items;
     private InventoryItem selectedItem;
+    private float previousTimeScale = 1f;
 
     private void Start() {
-        if (inventoryCanvas != null) {
-            inventoryCanvas.enabled = startOpen;
-        }
-
         if (itemsButton != null) {
             itemsButton.onClick.AddListener(delegate { ShowCategory(ItemCategory.Items); });
         }
@@ -69,14 +74,17 @@ public class InventoryToggle : MonoBehaviour
             equipButton.onClick.AddListener(EquipSelectedItem);
         }
 
-        Debug.Log("InventoryToggle Start | items:" + (itemsButton != null) +
-                " equipment:" + (equipmentButton != null) +
-                " keys:" + (keyItemsButton != null) +
-                " header:" + (categoryHeaderText != null) +
-                " listParent:" + (itemListParent != null) +
-                " rowPrefab:" + (itemRowPrefab != null), this);
-
         ShowCategory(ItemCategory.Items);
+        SetMenuOpen(startOpen);
+    }
+
+    // Never leave the game frozen if this object is disabled or destroyed while open
+    private void OnDisable() {
+        if (IsOpen && pauseGameWhenOpen) {
+            Time.timeScale = previousTimeScale;
+        }
+
+        IsOpen = false;
     }
 
     private void Update() {
@@ -84,15 +92,12 @@ public class InventoryToggle : MonoBehaviour
             return;
         }
 
-        if (Input.GetKeyDown(toggleKey)) {
-            inventoryCanvas.enabled = !inventoryCanvas.enabled;
-
-            if (inventoryCanvas.enabled) {
-                RefreshInventory();
-            }
+        // The inventory can't be opened while the shop is up
+        if (Input.GetKeyDown(toggleKey) && !ShopMenu.IsOpen) {
+            SetMenuOpen(!inventoryCanvas.enabled);
         }
 
-        if (!inventoryCanvas.enabled) {
+        if (!inventoryCanvas.enabled || !useNumberKeys) {
             return;
         }
 
@@ -106,37 +111,33 @@ public class InventoryToggle : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.Alpha3)) {
             ShowCategory(ItemCategory.KeyItems);
         }
-
-        // Temporary: prints what the mouse click actually hits
-        if (Input.GetMouseButtonDown(0)) {
-            LogClickTarget();
-        }
     }
 
-    private void LogClickTarget() {
-        if (EventSystem.current == null) {
-            Debug.Log("Click hit: no EventSystem in the scene");
+    private void SetMenuOpen(bool open) {
+        if (inventoryCanvas == null) {
             return;
         }
 
-        PointerEventData data = new PointerEventData(EventSystem.current);
-        data.position = Input.mousePosition;
+        bool wasOpen = IsOpen;
 
-        List<RaycastResult> results = new List<RaycastResult>();
-        EventSystem.current.RaycastAll(data, results);
+        inventoryCanvas.enabled = open;
+        IsOpen = open;
 
-        if (results.Count == 0) {
-            Debug.Log("Click hit: nothing");
+        if (open) {
+            if (!wasOpen && pauseGameWhenOpen) {
+                // Remember the old value so another pause (like the pause menu) isn't undone by closing
+                previousTimeScale = Time.timeScale;
+                Time.timeScale = 0f;
+            }
+
+            RefreshInventory();
         }
-        else {
-            Debug.Log("Click hit: " + results[0].gameObject.name +
-                    " (canvas: " + results[0].module.name + ")");
+        else if (wasOpen && pauseGameWhenOpen) {
+            Time.timeScale = previousTimeScale;
         }
     }
-    public void ShowCategory(ItemCategory category) {
-        Debug.Log("ShowCategory: " + category + " | stacks in inventory: " +
-          (Inventory.Singleton != null ? Inventory.Singleton.GetItems().Count : -1), this);
 
+    public void ShowCategory(ItemCategory category) {
         currentCategory = category;
         selectedItem = null;
 
@@ -165,6 +166,8 @@ public class InventoryToggle : MonoBehaviour
         }
 
         foreach (Transform child in itemListParent) {
+            // Hide first so the layout ignores old rows right away (Destroy waits until end of frame)
+            child.gameObject.SetActive(false);
             Destroy(child.gameObject);
         }
 
@@ -177,7 +180,6 @@ public class InventoryToggle : MonoBehaviour
             row.Initialize(stack, this);
         }
 
-        Debug.Log("Refresh | tab: " + currentCategory);
         UpdateGold();
         UpdateActionButtons();
     }
@@ -239,6 +241,7 @@ public class InventoryToggle : MonoBehaviour
                 hasSelection && selectedItem.myItem.itemType == ItemType.HealthPotion
             );
         }
+
         if (equipButton != null) {
             equipButton.gameObject.SetActive(
                 hasSelection &&
