@@ -6,6 +6,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
 public class Projectile : MonoBehaviour {
     [Header("Projectile Settings")]
     [SerializeField] private int damage = 1;
@@ -19,6 +20,10 @@ public class Projectile : MonoBehaviour {
 
     void Awake() {
         rb = GetComponent<Rigidbody>();
+
+        if (rb == null) {
+            Debug.LogError("Projectile Rigidbody is missing!", gameObject);
+        }
     }
 
     void Start() {
@@ -34,13 +39,19 @@ public class Projectile : MonoBehaviour {
         if (Inventory.Singleton != null) {
             finalDamage += Inventory.Singleton.totalAttack;
         }
+
         direction.z = 0f;
         direction.Normalize();
 
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0f, 0f, angle - 90f);
 
-        rb.velocity = direction * speed;
+        if (rb != null) {
+            rb.velocity = direction * speed;
+        }
+        else {
+            Debug.LogError("Projectile is missing its Rigidbody!", gameObject);
+        }
     }
 
     void OnTriggerEnter(Collider other) {

@@ -12,13 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01b831bc114d648e8b58b6376e9b1c80, type: 3}
   m_Name: BossKey
   m_EditorClassIdentifier: 
-  sprite: {fileID: 352388260, guid: 051ab21bfa662054aa842ee7e4d1110e, type: 3}
-  itemTag: 0
-  equipmentPrefab: {fileID: 0}
+  sprite: {fileID: 21300000, guid: 0dee6d35b85cb41d6be3e8a55103acfa, type: 3}
+  description: 
   itemType: 3
+  category: 2
+  itemTag: 0
+  usableBy: 0
+  equipmentPrefab: {fileID: 5243187434820887985, guid: 6c23673c9b8dc406dbadf13e3132e61a, type: 3}
   healthRestore: 5
-  buyPrice: 30
-  sellPrice: 15
+  goldValue: 1
+  buyPrice: 0
+  sellPrice: 0
   defenseBonus: 0
   attackBonus: 0
   healthBonus: 0
