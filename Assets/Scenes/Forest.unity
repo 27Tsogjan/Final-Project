@@ -829,7 +829,7 @@ MonoBehaviour:
   - {fileID: 1645343120}
   - {fileID: 1439677422}
   lockedMessage: Defeat the guards first.
-  castleSceneIndex: 4
+  castleSceneIndex: 5
   doorOpenSFX: {fileID: 0}
   feedbackNotification: {fileID: 1917736723}
 --- !u!65 &58768020
@@ -22527,7 +22527,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 117}
+  m_AnchoredPosition: {x: 0, y: 142}
   m_SizeDelta: {x: 660, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1831439157

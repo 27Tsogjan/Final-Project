@@ -10,7 +10,7 @@ public class GuardedCastleDoor : Interactable
     public string lockedMessage = "Defeat the guards first.";
 
     [Header("Next Scene")]
-    public int castleSceneIndex = 4;
+    public int castleSceneIndex = 5;
     public AudioClip doorOpenSFX;
     public FeedbackNotification feedbackNotification;
 
