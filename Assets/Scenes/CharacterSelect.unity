@@ -189,6 +189,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Elf_display
       objectReference: {fileID: 0}
+    - target: {fileID: 3046610714087030334, guid: 3ddf135b6dde89e43b27f7a829024a1c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6611274180028501508, guid: 3ddf135b6dde89e43b27f7a829024a1c, type: 3}
       propertyPath: headEquipmentPoint
       value: 
@@ -204,6 +208,7 @@ PrefabInstance:
     - target: {fileID: 6611274180028501508, guid: 3ddf135b6dde89e43b27f7a829024a1c, type: 3}
       propertyPath: weaponEquipmentPoint
       value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3ddf135b6dde89e43b27f7a829024a1c, type: 3}
 --- !u!4 &176802821 stripped
