@@ -21,6 +21,24 @@ public class PauseMenu : MonoBehaviour
     public GameObject pauseMenu;
     public AudioClip buttonClickSFX;
 
+    private void Update() {
+        if (!Input.GetKeyDown(KeyCode.Escape) || pauseMenu == null) {
+            return;
+        }
+
+        // No pausing once the game is over
+        if (GameManager.Instance != null && GameManager.Instance.GameIsOver) {
+            return;
+        }
+
+        if (pauseMenu.activeSelf) {
+            Continue();
+        }
+        else {
+            Pause();
+        }
+    }
+
     private void PlayButtonSound() {
         if (SoundManager.Instance != null && buttonClickSFX != null) {
             SoundManager.Instance.Play(buttonClickSFX);
