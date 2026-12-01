@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b831bc114d648e8b58b6376e9b1c80, type: 3}
+  m_Name: Iron Armor
+  m_EditorClassIdentifier: 
+  sprite: {fileID: 21300000, guid: 57067d91b57f74384b6947dfbb149c7c, type: 3}
+  description: Heavy armor forged from iron.
+  itemType: 2
+  category: 1
+  itemTag: 2
+  usableBy: 0
+  equipmentPrefab: {fileID: 7758510601084727981, guid: 9050bebf774824bb2989f0f84bfe6ab1, type: 3}
+  healthRestore: 5
+  goldValue: 1
+  buyPrice: 80
+  sellPrice: 40
+  defenseBonus: 3
+  attackBonus: 0
+  healthBonus: 3

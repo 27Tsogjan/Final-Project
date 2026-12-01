@@ -10,15 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01b831bc114d648e8b58b6376e9b1c80, type: 3}
-  m_Name: HealthPotion
+  m_Name: Leather Armor
   m_EditorClassIdentifier: 
-  sprite: {fileID: 21300000, guid: 6b73a4aaf8d93784fbf972e468d01897, type: 3}
-  itemTag: 0
-  equipmentPrefab: {fileID: 0}
-  itemType: 1
+  sprite: {fileID: 21300000, guid: 59c1bf10505284d32a18087dbf4f8dc4, type: 3}
+  description: Flexible armor made of tanned hide.
+  itemType: 2
+  category: 1
+  itemTag: 2
+  usableBy: 0
+  equipmentPrefab: {fileID: 5720857696584302767, guid: 002feb76e524f41ebb6759766e9b7884, type: 3}
   healthRestore: 5
-  buyPrice: 30
-  sellPrice: 15
-  defenseBonus: 0
+  goldValue: 1
+  buyPrice: 40
+  sellPrice: 20
+  defenseBonus: 2
   attackBonus: 0
-  healthBonus: 0
+  healthBonus: 2

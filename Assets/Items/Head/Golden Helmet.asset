@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b831bc114d648e8b58b6376e9b1c80, type: 3}
+  m_Name: Golden Helmet
+  m_EditorClassIdentifier: 
+  sprite: {fileID: 21300000, guid: 0b10d8e425cad4a52b5b91fba93c96d5, type: 3}
+  description: A sturdy helmet forged from gold.
+  itemType: 2
+  category: 1
+  itemTag: 1
+  usableBy: 0
+  equipmentPrefab: {fileID: 2399915298267688561, guid: 1c4fabe99a20f4223b32d518a44c94cc, type: 3}
+  healthRestore: 5
+  goldValue: 1
+  buyPrice: 50
+  sellPrice: 25
+  defenseBonus: 2
+  attackBonus: 0
+  healthBonus: 2

@@ -10,15 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01b831bc114d648e8b58b6376e9b1c80, type: 3}
-  m_Name: Helmet
+  m_Name: Wooden Sword
   m_EditorClassIdentifier: 
-  sprite: {fileID: 0}
-  itemTag: 0
-  equipmentPrefab: {fileID: 0}
-  itemType: 0
+  sprite: {fileID: 21300000, guid: 495fe41e4748a4107b702bd6017e7283, type: 3}
+  description: A training sword made of wood.
+  itemType: 2
+  category: 1
+  itemTag: 4
+  usableBy: 1
+  equipmentPrefab: {fileID: 2199649764630488319, guid: 9a86d973231af445683723d0ab47396f, type: 3}
   healthRestore: 5
-  buyPrice: 30
-  sellPrice: 15
+  goldValue: 1
+  buyPrice: 15
+  sellPrice: 7
   defenseBonus: 0
-  attackBonus: 0
+  attackBonus: 1
   healthBonus: 0
