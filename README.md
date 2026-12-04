@@ -13,9 +13,10 @@ Players explore the game world, fight enemies, collect items, upgrade their equi
 - **Inventory System:** Categorized inventory for Items, Food, Equipment, Monster Drops, and Key Items.
 - **Equipment System:** Head, chest, shield, and weapon equipment that can provide Health and Attack bonuses.
 - **Shop System:** A buy-only shop with categorized, predetermined stock.
-- **Monster Drops:** Enemies can drop monster materials, food, and recovery items.
 - **Enemy Encounters:** Basic and elite enemies with different combat behaviors.
 - **Boss Encounters:** Mid-boss and final-boss battles.
+- **Monster Drops:** Enemies can drop monster materials, food, and recovery items.
+- **Room-Clear Rewards:** Cleared rooms can award randomized gold and optional item rewards, with a configurable notification.
 - **Story Progression:** Progress through the forest, castle, and boss encounters.
 - **Objective Tracking:** Displays objectives as the player progresses.
 - **Audio System:** Background music and sound effects.
@@ -142,6 +143,26 @@ Each enemy can have its own predetermined drop table, with different possible it
 
 The Demon Lord does not require an item drop because defeating the final boss ends the game.
 
+## Room-Clear Rewards and Notifications
+
+When a room's enemies have all been defeated, the room can award a randomized amount of gold. The gold range is configured on the room's `Room` component using `minGoldReward` and `maxGoldReward`.
+
+Rooms can also have an optional item reward:
+
+- `possibleRewardItems` defines the items that can be awarded.
+- `itemRewardChance` sets the percentage chance of receiving an item.
+- `minItemQuantity` and `maxItemQuantity` set the quantity range.
+- Items that cannot be added to the inventory are excluded from the available reward choices.
+
+After the enemies are defeated, the room waits briefly before giving the reward. The room-clear notification can display a custom message and the amount of gold earned. The notification panel pauses gameplay until the player presses its **Okay** button, then restores the previous time scale.
+
+Notification settings are configured per room in the `Room` component:
+
+- `disableClearNotification` disables the notification for that room (for example, the Demon Lord room).
+- `clearNotificationMessage` sets the message for that room.
+
+The notification UI is managed by `RewardNotification.cs`. Its component GameObject must remain active; only the notification panel should start inactive. Assign the panel, message text, and Okay button in the Inspector.
+
 ## Scene Structure
 
 The project uses six scenes in the following build order:
@@ -183,6 +204,7 @@ The project uses six scenes in the following build order:
 - `InventorySlot.cs` — Handles inventory slot display and interactions.
 - `EquipmentPoints.cs` — Provides equipment attachment points.
 - `Item.cs` — Defines item data and categories.
+- `RewardNotification.cs` — Displays the room-clear reward message and handles pausing until the player presses Okay.
 
 ### Shop System
 
@@ -209,6 +231,8 @@ The project uses six scenes in the following build order:
 ### World and Story Progression
 
 - `MidBoss.cs` — Handles mid-boss defeat and the boss-key reward.
+- `Room.cs` — Handles room spawning, waits for enemies to be defeated, and awards room-clear rewards.
+- `RoomManager.cs` — Manages room progression and room loading.
 - `Door.cs` — Handles door interactions and key requirements.
 - `Collectible.cs` — Handles collectible items.
 - `ObjectiveTracker.cs` — Displays and updates objectives.
