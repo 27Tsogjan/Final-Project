@@ -14,12 +14,52 @@ public class ShopSlot : MonoBehaviour
     [SerializeField] private Text itemNameText;
     [SerializeField] private Text priceText;
 
+    [Header("Row Size")]
+    [SerializeField] private float rowHeight = 40f;
+
     private Item myItem;
     private ShopMenu shopMenu;
 
     public void Initialize(Item item, ShopMenu menu) {
         myItem = item;
         shopMenu = menu;
+
+        // Correct the row's anchor direction.
+        RectTransform rowRect = GetComponent<RectTransform>();
+
+        if (rowRect != null) {
+            rowRect.anchorMin = new Vector2(0f, 1f);
+            rowRect.anchorMax = new Vector2(1f, 1f);
+            rowRect.pivot = new Vector2(0.5f, 1f);
+        }
+
+        // Every row needs a height, or the list collapses and never grows tall enough to scroll.
+        LayoutElement layout = GetComponent<LayoutElement>();
+
+        if (layout == null) {
+            layout = gameObject.AddComponent<LayoutElement>();
+        }
+
+        if (layout.preferredHeight < 0f) {
+            layout.preferredHeight = rowHeight;
+        }
+
+        if (layout.minHeight < 0f) {
+            layout.minHeight = rowHeight;
+        }
+
+        // Ensure the row's display objects are active.
+        if (itemIcon != null) {
+            itemIcon.gameObject.SetActive(true);
+        }
+
+        if (itemNameText != null) {
+            itemNameText.gameObject.SetActive(true);
+        }
+
+        if (priceText != null) {
+            priceText.gameObject.SetActive(true);
+        }
 
         Button button = GetComponent<Button>();
 

@@ -31,7 +31,10 @@ public class InventoryToggle : MonoBehaviour
     [Header("Category Buttons")]
     [SerializeField] private Button itemsButton;
     [SerializeField] private Button equipmentButton;
+    [SerializeField] private Button foodButton;
+    [SerializeField] private Button monsterDropsButton;
     [SerializeField] private Button keyItemsButton;
+
 
     [Header("Category Header")]
     [SerializeField] private Text categoryHeaderText;
@@ -45,6 +48,7 @@ public class InventoryToggle : MonoBehaviour
     [Header("Item Actions")]
     [SerializeField] private Button useButton;
     [SerializeField] private Button equipButton;
+    [SerializeField] private Button sellButton;
 
     [Header("Gold")]
     [SerializeField] private Text goldText;
@@ -58,8 +62,16 @@ public class InventoryToggle : MonoBehaviour
             itemsButton.onClick.AddListener(delegate { ShowCategory(ItemCategory.Items); });
         }
 
+        if (foodButton != null) {
+            foodButton.onClick.AddListener(delegate { ShowCategory(ItemCategory.Food); });
+        }
+
         if (equipmentButton != null) {
             equipmentButton.onClick.AddListener(delegate { ShowCategory(ItemCategory.Equipment); });
+        }
+
+        if (monsterDropsButton != null) {
+            monsterDropsButton.onClick.AddListener(delegate { ShowCategory(ItemCategory.MonsterDrops); });
         }
 
         if (keyItemsButton != null) {
@@ -72,6 +84,10 @@ public class InventoryToggle : MonoBehaviour
 
         if (equipButton != null) {
             equipButton.onClick.AddListener(EquipSelectedItem);
+        }
+
+        if (sellButton != null) {
+            sellButton.onClick.AddListener(SellSelectedItem);
         }
 
         ShowCategory(ItemCategory.Items);
@@ -94,7 +110,7 @@ public class InventoryToggle : MonoBehaviour
 
         // The inventory can't be opened while the shop is up
         if (Input.GetKeyDown(toggleKey) && !ShopMenu.IsOpen) {
-            SetMenuOpen(!inventoryCanvas.enabled);
+            SetMenuOpen(!IsOpen);
         }
 
         if (!inventoryCanvas.enabled || !useNumberKeys) {
@@ -106,9 +122,15 @@ public class InventoryToggle : MonoBehaviour
             ShowCategory(ItemCategory.Items);
         }
         else if (Input.GetKeyDown(KeyCode.Alpha2)) {
-            ShowCategory(ItemCategory.Equipment);
+            ShowCategory(ItemCategory.Food);
         }
         else if (Input.GetKeyDown(KeyCode.Alpha3)) {
+            ShowCategory(ItemCategory.Equipment);
+        }
+        else if (Input.GetKeyDown(KeyCode.Alpha4)) {
+            ShowCategory(ItemCategory.MonsterDrops);
+        }
+        else if (Input.GetKeyDown(KeyCode.Alpha5)) {
             ShowCategory(ItemCategory.KeyItems);
         }
     }
@@ -132,6 +154,7 @@ public class InventoryToggle : MonoBehaviour
 
             RefreshInventory();
         }
+
         else if (wasOpen && pauseGameWhenOpen) {
             Time.timeScale = previousTimeScale;
         }
@@ -149,11 +172,44 @@ public class InventoryToggle : MonoBehaviour
         RefreshInventory();
     }
 
-    // Turns KeyItems into "Key Items" for the header bar
+private void UpdateActionButtons()
+{
+    bool hasItem = selectedItem != null && selectedItem.myItem != null;
+
+    if (useButton != null)
+    {
+        useButton.interactable =
+            hasItem &&
+            (currentCategory == ItemCategory.Items ||
+             currentCategory == ItemCategory.Food);
+    }
+
+    if (equipButton != null)
+    {
+        equipButton.interactable =
+            hasItem &&
+            currentCategory == ItemCategory.Equipment;
+    }
+
+    if (sellButton != null)
+    {
+        sellButton.interactable =
+            hasItem &&
+            (currentCategory == ItemCategory.Items ||
+             currentCategory == ItemCategory.Food ||
+             currentCategory == ItemCategory.Equipment ||
+             currentCategory == ItemCategory.MonsterDrops);
+    }
+}
+
+   // Turns KeyItems into "Key Items" for the header bar
     private string FormatCategoryName(ItemCategory category) {
         switch (category) {
             case ItemCategory.KeyItems:
                 return "Key Items";
+
+            case ItemCategory.MonsterDrops:
+                return "Monster Drops";
 
             default:
                 return category.ToString();
@@ -233,24 +289,6 @@ public class InventoryToggle : MonoBehaviour
         UpdateActionButtons();
     }
 
-    private void UpdateActionButtons() {
-        bool hasSelection = selectedItem != null && selectedItem.myItem != null;
-
-        if (useButton != null) {
-            useButton.gameObject.SetActive(
-                hasSelection && selectedItem.myItem.itemType == ItemType.HealthPotion
-            );
-        }
-
-        if (equipButton != null) {
-            equipButton.gameObject.SetActive(
-                hasSelection &&
-                selectedItem.myItem.itemType == ItemType.Equipment &&
-                Inventory.IsUsableByCurrentCharacter(selectedItem.myItem)
-            );
-        }
-    }
-
     private void UseSelectedItem() {
         if (Inventory.Singleton != null && selectedItem != null) {
             Inventory.Singleton.UseItem(selectedItem);
@@ -270,6 +308,40 @@ public class InventoryToggle : MonoBehaviour
         }
     }
 
+private void SellSelectedItem()
+{
+    if (Inventory.Singleton == null ||
+        selectedItem == null ||
+        selectedItem.myItem == null)
+        return;
+
+    Item data = selectedItem.myItem;
+
+    if (data.category == ItemCategory.KeyItems || data.sellPrice <= 0)
+        return;
+
+    Inventory.Singleton.AddGold(data.sellPrice);
+
+    Inventory.Singleton.RemoveItem(selectedItem);
+
+    // If the stack is empty, clear the selection.
+    if (selectedItem.quantity <= 0)
+    {
+        selectedItem = null;
+        ClearDetails();
+    }
+    else
+    {
+        // Update the displayed quantity immediately.
+        if (detailsQuantity != null)
+        {
+            detailsQuantity.text = "Quantity: " + selectedItem.quantity;
+        }
+    }
+
+    RefreshInventory();
+    UpdateGold();
+}
     private void UpdateGold() {
         if (goldText != null && Inventory.Singleton != null) {
             goldText.text = Inventory.Singleton.gold.ToString();

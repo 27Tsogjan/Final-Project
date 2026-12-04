@@ -204,7 +204,7 @@ PrefabInstance:
     - target: {fileID: 6611274180028501508, guid: 3ddf135b6dde89e43b27f7a829024a1c, type: 3}
       propertyPath: weaponEquipmentPoint
       value: 
-      objectReference: {fileID: 1416581654}
+      objectReference: {fileID: 795502809}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3ddf135b6dde89e43b27f7a829024a1c, type: 3}
 --- !u!4 &176802821 stripped
@@ -960,6 +960,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 769221924}
   m_CullTransparentMesh: 1
+--- !u!4 &795502809 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2741388168293305242, guid: 3ddf135b6dde89e43b27f7a829024a1c, type: 3}
+  m_PrefabInstance: {fileID: 176802820}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &863788088
 GameObject:
   m_ObjectHideFlags: 0

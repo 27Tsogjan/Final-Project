@@ -65,7 +65,7 @@ public class TreasureChest : Interactable
 
     private void OpenChest() {
         isOpen = true;
-        interactionMessage = "Empty";
+        interactionMessage = "";
 
         if (anim != null) {
             anim.SetTrigger("Open");

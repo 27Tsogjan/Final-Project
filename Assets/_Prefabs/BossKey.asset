@@ -19,8 +19,11 @@ MonoBehaviour:
   itemTag: 0
   usableBy: 0
   equipmentPrefab: {fileID: 5243187434820887985, guid: 6c23673c9b8dc406dbadf13e3132e61a, type: 3}
-  healthRestore: 5
-  goldValue: 1
+  healthRestore: 0
+  regenDuration: 0
+  regenTickInterval: 0
+  regenAmountPerTick: 0
+  goldValue: 0
   buyPrice: 0
   sellPrice: 0
   defenseBonus: 0

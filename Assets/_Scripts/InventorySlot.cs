@@ -21,6 +21,28 @@ public class InventorySlot : MonoBehaviour
         myItem = item;
         inventoryMenu = menu;
 
+        // Correct the row's anchor direction.
+        RectTransform rowRect = GetComponent<RectTransform>();
+
+        if (rowRect != null) {
+            rowRect.anchorMin = new Vector2(0f, 1f);
+            rowRect.anchorMax = new Vector2(1f, 1f);
+            rowRect.pivot = new Vector2(0.5f, 1f);
+        }
+
+        // Ensure the row's display objects are active.
+        if (itemIcon != null) {
+            itemIcon.gameObject.SetActive(true);
+        }
+
+        if (itemNameText != null) {
+            itemNameText.gameObject.SetActive(true);
+        }
+
+        if (quantityText != null) {
+            quantityText.gameObject.SetActive(true);
+        }
+
         Button button = GetComponent<Button>();
 
         if (button != null) {

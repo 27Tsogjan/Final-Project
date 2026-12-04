@@ -8,113 +8,259 @@ Players explore the game world, fight enemies, collect items, upgrade their equi
 
 ## Game Features
 
-- **Combat System:** Supports player attacks, blocking, evading, and enemy melee and ranged attacks.
-- **Health System:** Tracks player health, applies incoming damage, and allows health restoration through potions.
-- **Inventory System:** Allows players to collect, move, and use items.
-- **Equipment System:** Supports head, chest, and shield equipment, with bonuses to health, attack, and defense.
-- **Shop System:** Allows players to open and close the shop interface.
-- **Enemy Encounters:** Includes basic and elite enemies with different combat behaviors.
-- **Boss Encounters:** Features a mid-boss and a final boss with unique attacks.
-- **Story Progression:** Uses boss encounters, a boss key, and a locked door to advance the game.
-- **Objective Tracking:** Displays objectives that update as the player progresses.
-- **Audio System:** Uses background music and sound effects for menus, gameplay, inventory interactions, and combat.
-- **Menu System:** Includes character selection, pause, restart, main menu, game-over, and victory screens.
+- **Combat System:** Player attacks, blocking, dodging, and enemy melee and ranged attacks.
+- **Health System:** Tracks player health, incoming damage, healing, and health regeneration.
+- **Inventory System:** Categorized inventory for Items, Food, Equipment, Monster Drops, and Key Items.
+- **Equipment System:** Head, chest, shield, and weapon equipment that can provide Health and Attack bonuses.
+- **Shop System:** A buy-only shop with categorized, predetermined stock.
+- **Monster Drops:** Enemies can drop monster materials, food, and recovery items.
+- **Enemy Encounters:** Basic and elite enemies with different combat behaviors.
+- **Boss Encounters:** Mid-boss and final-boss battles.
+- **Story Progression:** Progress through the forest, castle, and boss encounters.
+- **Objective Tracking:** Displays objectives as the player progresses.
+- **Audio System:** Background music and sound effects.
+- **Menu System:** Character selection, pause, game-over, and victory screens.
+
+## Game Controls
+| Key | Action |
+|---|---|
+| W / A / S / D | Move the character |
+| ↑ / ← / ↓ / → | Move the character |
+| Space | Attack |
+| R | Block |
+| Q | Dodge |
+| I | Open / Close Inventory |
+| U | Open / Close Shop |
+| Esc | Open / Close Pause Menu |
+
+### Inventory
+The inventory is divided into five categories:
+
+- **Items:** General usable items.
+- **Food:** Food and consumables.
+- **Equipment:** Weapons and armor.
+- **Monster Drops:** Materials and loot obtained from enemies.
+- **Key Items:** Important quest and progression items.
+
+Selecting an item displays its icon, name, description, and quantity. Available actions depend on the selected category.
+
+| Category | Use | Equip | Sell |
+|---|---|---|---|
+| Items | Yes | No | Yes |
+| Food | Yes | No | Yes |
+| Equipment | No | Yes | Yes |
+| Monster Drops | No | No | Yes |
+| Key Items | No | No | No |
+
+## Equipment System
+
+Equipment can be assigned to four slots:
+
+- **Head:** Hats
+- **Chest:** Armor
+- **Shield:** Shields
+- **Weapon:** Bows or swords
+
+Equipped items can provide bonuses to:
+
+- Health
+- Attack
+
+## Shop System
+
+The shop is a buy-only system that operates independently of the Pause Menu.
+
+- Players access the shop through its designated trigger area.
+- Shop stock is predetermined rather than randomized.
+- Items are organized into categories for browsing.
+- Players can purchase available items and equipment using gold.
+- Selling items is handled through the inventory, not the shop.
+
+## Monster Drops
+
+Enemies can drop items when defeated. Drops can include monster materials, valuables, food, and recovery items.
+
+The existing monster drop item pool includes:
+
+### Monster Materials and Valuables
+
+- Bone
+- Feather
+- Gear
+- Monster Egg
+- Monster Eye
+- Monster Meat
+- Rune Stone
+- Skull
+- Slime Gel
+
+### Food and Consumables
+
+- Apple
+- Beer
+- Bread
+- Cheese
+- Egg
+- Fish Steak
+- Green Apple
+- Meat
+- Mushroom
+- Wine
+
+### Recovery Items
+
+- Small Health Potion
+- Medium Health Potion
+- Large Health Potion
+- Small Regen Potion
+- Medium Regen Potion
+- Large Regen Potion
+
+Not every food or recovery item needs to be available as an enemy drop. The items available from enemies can vary depending on the enemy type.
+
+### Recovery Item Effects
+
+**Health Potions**
+
+- **Small Health Potion:** Restores a small amount of player health immediately.
+- **Medium Health Potion:** Restores a moderate amount of player health immediately.
+- **Large Health Potion:** Restores a large amount of player health immediately.
+
+**Regeneration Potions**
+
+- **Small Regen Potion:** Gradually restores a small amount of player health over time.
+- **Medium Regen Potion:** Gradually restores a moderate amount of player health over time.
+- **Large Regen Potion:** Gradually restores a large amount of player health over time.
+
+The exact health amounts and regeneration durations depend on the implemented potion values.
+
+### Drop Table Information
+
+Each enemy can have its own predetermined drop table, with different possible items and drop chances.
+
+**Drop-table note:** Exact drop percentages and the assignment of individual drops to each enemy have not yet been finalized. These details should be added after the drop tables have been finalized and implemented, rather than documenting proposed values as existing game behavior.
+
+The Demon Lord does not require an item drop because defeating the final boss ends the game.
 
 ## Scene Structure
 
-The project uses five scenes in the following build order:
+The project uses six scenes in the following build order:
 
 | Build Index | Scene |
 |---|---|
 | 0 | Title |
 | 1 | Character Select |
-| 2 | Main Game |
+| 2 | Forest Area |
 | 3 | Game Over |
 | 4 | Win |
+| 5 | Castle Area |
 
 ## Main Scripts
 
 ### Game Management
 
 - `GameManager.cs` — Manages game state, story progression, game-over conditions, and victory.
-- `MenuManager.cs` — Connects menu actions and handles navigation between game screens.
-- `PauseMenu.cs` — Handles pausing, continuing, restarting, and returning to the main menu.
-- `GameOverScreen.cs` — Handles game-over screen actions and music.
-- `WinScreen.cs` — Handles victory screen actions and music.
-- `SoundManager.cs` — Provides shared audio playback methods.
+- `MenuManager.cs` — Handles menu navigation.
+- `PauseMenu.cs` — Handles pausing and pause-menu actions.
+- `GameOverScreen.cs` — Handles the game-over screen.
+- `WinScreen.cs` — Handles the victory screen.
+- `SoundManager.cs` — Manages audio playback.
 
 ### Player Systems
 
 - `PlayerHealth.cs` — Manages player health, damage, healing, and health bonuses from equipment.
 - `PlayerMovement.cs` — Controls player movement.
-- `Evade.cs` — Handles the player's evade ability and temporary damage avoidance.
-- `Block.cs` — Handles damage reduction while blocking.
-- `Attack.cs` — Handles player attack hit detection.
+- `Evade.cs` — Handles the player's evade ability.
+- `Block.cs` — Handles blocking.
+- `Attack.cs` — Handles player attacks.
 - `CharacterSelection.cs` — Handles character selection.
 
 ### Inventory and Equipment
 
-- `Inventory.cs` — Manages inventory items, equipment, and equipment stat bonuses.
+- `Inventory.cs` — Manages inventory items, equipment, gold, and equipment bonuses.
+- `InventoryToggle.cs` — Controls the inventory interface, category navigation, item selection, and available actions.
 - `InventoryItem.cs` — Handles individual inventory items and health potion usage.
-- `InventorySlot.cs` — Handles inventory slot interactions and item placement.
-- `EquipmentPoints.cs` — Supports equipment attachment points.
-- `Item.cs` — Defines item data, including item types, equipment, and stat bonuses.
+- `InventorySlot.cs` — Handles inventory slot display and interactions.
+- `EquipmentPoints.cs` — Provides equipment attachment points.
+- `Item.cs` — Defines item data and categories.
+
+### Shop System
+
+- `OpenShop.cs` — Handles shop access through its designated trigger area.
+- `ShopSlot.cs` — Handles individual selectable shop items.
+
 
 ### Enemies and Combat
 
-- `Enemy.cs` — Provides shared enemy health, movement, and damage behavior.
+- `Enemy.cs` — Shared enemy behavior.
 - `EnemyMeleeCombat.cs` — Handles enemy melee combat.
 - `EnemyRangedCombat.cs` — Handles enemy ranged attacks.
-- `BasicMeleeMonster.cs` — Implements basic melee enemy behavior.
-- `BasicRangedMonster.cs` — Implements basic ranged enemy behavior.
-- `EliteMeleeMonster.cs` — Implements elite melee enemy behavior.
-- `EliteRangedMonster.cs` — Implements elite ranged enemy behavior.
-- `EnemyProjectile.cs` — Handles projectiles fired by ranged enemies.
-- `AcidEffect.cs` — Handles the mid-boss acid projectile.
-- `MonsterGrenade.cs` — Handles the elite enemy grenade attack.
-- `MidbossCombat.cs` — Controls the mid-boss's attacks and combat behavior.
-- `FinalBossCombat.cs` — Controls the final boss's attacks and combat behavior.
-- `FinalBoss.cs` — Handles final-boss behavior and defeat.
+- `BasicMeleeMonster.cs` — Basic melee enemy behavior.
+- `BasicRangedMonster.cs` — Basic ranged enemy behavior.
+- `EliteMeleeMonster.cs` — Elite melee enemy behavior.
+- `EliteRangedMonster.cs` — Elite ranged enemy behavior.
+- `EnemyProjectile.cs` — Handles enemy projectiles.
+- `AcidEffect.cs` — Handles the acid effect.
+- `MonsterGrenade.cs` — Handles the monster grenade attack.
+- `MidbossCombat.cs` — Handles mid-boss combat.
+- `FinalBossCombat.cs` — Handles final-boss combat
+- `FinalBoss.cs` — Handles final-boss behavior.
 
 ### World and Story Progression
 
-- `MidBoss.cs` — Handles mid-boss interaction, defeat, and boss-key rewards.
-- `Door.cs` — Handles door interactions and required-key checks.
+- `MidBoss.cs` — Handles mid-boss defeat and the boss-key reward.
+- `Door.cs` — Handles door interactions and key requirements.
 - `Collectible.cs` — Handles collectible items.
-- `OpenShop.cs` — Opens and closes the shop interface when the player enters or exits its trigger.
-- `ObjectiveTracker.cs` — Displays and updates the player's current objective.
-- `DialogueManager.cs` — Handles dialogue display.
+- `ObjectiveTracker.cs` — Displays and updates objectives.
+- `DialogueManager.cs` — Handles dialogue.
 - `FeedbackNotification.cs` — Displays gameplay feedback notifications.
+
+## Enemy Information
+
+The dungeon contains several enemy types with different difficulty levels, combat behaviors, and gold rewards.
+
+### Regular Enemies
+
+| Enemy | Type | Description | Gold Reward |
+|---|---|---|---:|
+| Chort | Elite ranged enemy | More challenging enemy with stronger stats | 10 |
+| Goblin | Basic melee enemy | Attacks the player at close range | 3 |
+| Ice Zombie | Basic ranged enemy | Attacks the player from a distance | 6 |
+| Imp | Basic melee enemy | Attacks the player at close range | 3 |
+| Ogre | Elite melee enemy | More challenging melee enemy | 10 |
+| Sludge | Basic ranged enemy | Attacks the player from a distance | 4 |
+
+### Special Enemies
+
+| Enemy | Description | Gold Reward |
+|---|---|---:|
+| Mimic | Treasure chest monster | 50 |
+
+### Bosses
+
+| Enemy | Description | Gold Reward |
+|---|---|---:|
+| Mid-Boss | Major encounter with increased difficulty, drops key to boss room | 50 |
+| Demon Lord | Final boss; defeating it ends the game | 100 |
+
+### Gold Rewards
+
+Players earn gold by defeating enemies. Gold can be used to purchase equipment and items from the shop.
+*Note: Gold rewards are initial balancing values and may change during development.*
 
 ## Story Progression
 
 The main progression sequence is:
 
-1. Find and defeat the mid-boss.
-2. Obtain the boss key.
-3. Use the key to access the final-boss area.
-4. Reach and defeat the final boss.
-5. Complete the game and reach the victory screen.
+1. Travel through the forest (combat tutorial)
+2. Defeat demons outside the Castle (combat tutorial)
+3. Enter the castle and defeat the mid-boss.
+4. Obtain the Boss Room Key.
+5. Use the key to access the final-boss area.
+6. Defeat the final boss.
+7. Complete the game and reach the victory screen.
 
-If the player's inventory is full when the mid-boss is defeated, the boss-key reward remains pending. The game attempts to award the key again after the player successfully uses a health potion and frees an inventory slot.
-
-## Inventory and Equipment
-
-The inventory supports different item types, including health potions and equipment.
-
-Equipment can be assigned to three slots:
-
-- Head
-- Chest
-- Shield
-
-Equipped items contribute bonuses to the player's:
-
-- Health
-- Attack
-- Defense
-
-Health potions restore player health when used successfully.
+If the player's inventory is full when the mid-boss is defeated, the boss-key reward remains pending. The game attempts to award the key again after the player uses a health potion and frees an inventory slot.
 
 ## Audio
 
@@ -128,13 +274,39 @@ Audio includes:
 - Victory music
 - Button click sounds
 - Inventory equip and unequip sounds
-- Item drag and drop sounds
 - Shop opening and closing sounds
 - Enemy and boss attack sounds
 
 ## Development Information
 
+- **Developers:** Rachel Lutsky and Janice Tsobge
 - **Game Engine:** Unity
 - **Programming Language:** C#
-- **Project Type:** 3D game with UI-based inventory and menu systems
+- **Project Type:** 3D game using pixel art with UI-based inventory and menu systems
 
+### Original Work
+- **Inventory UI:** Designed and implemented by Rachel Lutsky.
+- **Shop UI:** Designed and implemented by Rachel Lutsky.
+
+## Asset Credits
+
+The following third-party assets were used in the development of Vengeance:
+
+| Category | Asset | Creator |
+|---|---|---|
+| Character & enemy sprites | [Dungeon Tileset II](https://0x72.itch.io/dungeontileset-ii) | 0x72 |
+| Dungeon assets | [Dungeon Tileset II](https://0x72.itch.io/dungeontileset-ii) | 0x72 |
+| Dungeon assets | [Dungeon Tileset II - Extended](https://nijikokun.itch.io/dungeontileset-ii-extended) | nijikokun |
+| Dungeon assets | [0x72 Dungeon Tileset 2 Stairs Extension](https://keymaster777.itch.io/0x72-dungeon-tileset-2-stairs-extension) | keymaster777 |
+| Forest assets | [Pixel Art Forest Asset Pack](https://zedpxl.itch.io/pixelart-forest-asset-pack) | zedpxl |
+| Item icons, equipment & weapons | [Pixel Art Icon Pack - RPG](https://cainos.itch.io/pixel-art-icon-pack-rpg) | Cainos |
+| Menu Background | [pixel art game level background, forest, road to the castle, clouds. 8bit retro arcade game. vector illustration ](https://stock.adobe.com/images/pixel-art-game-level-background-forest-road-to-the-castle-clouds-8bit-retro-arcade-game-vector-illustration/1114790643?promoid=XKMMH7MW&xProduct=&mv=other&mv2=ahome&xProductLocation=&x-product=AdobeHome%2F2.0&x-product-location=Search%3Aasset%3AAdobe+Stock+assets%2F3.8.6&as_channel=adobe_apps&as_campclass=brand&as_source=AdobeHome&as_camptype=app&as_content=Search%3Aasset%3AAdobe+Stock+assets) | hiten666 |
+| Dialogue Asset | [Pixel art wooden signs. Old road guidepost pointer, 8 bit wood style banner and app interface frames vector template set ](https://stock.adobe.com/images/pixel-art-wooden-signs-old-road-guidepost-pointer-8-bit-wood-style-banner-and-app-interface-frames-vector-template-set/601797629?promoid=XKMMH7MW&xProduct=&mv=other&mv2=ahome&xProductLocation=&x-product=AdobeHome%2F2.0&x-product-location=Search%3Aasset%3AAdobe+Stock+assets%2F3.8.6&as_channel=adobe_apps&as_campclass=brand&as_source=AdobeHome&as_camptype=app&as_content=Search%3Aasset%3AAdobe+Stock+assets) | WinWin |
+| Forest assets | [Pixelated wooden signpost icons, Pixel art wooden signs, arrows, and boards, Wood direction signs, set of wooden pixel signs, 8 bit, wooden board, game development, shadow.](https://www.adobe.com/files/libraries/urn:aaid:sc:VA6C2:43e8a2a8-428a-4fb5-95ed-00d5ef310cbf/03913105-40be-4aa1-a387-35045c5bafac) | From Adobe Stock |
+| Forest assets | [Retro Pixel Art Wood Texture Background Board](https://www.adobe.com/files/libraries/urn:aaid:sc:VA6C2:43e8a2a8-428a-4fb5-95ed-00d5ef310cbf/1a230519-b143-4d90-bf25-4b4a84789870) | From Adobe Stock |
+| Music | [Journey Awaits (rmx)](https://opengameart.org/content/journey-awaits-rmx) | Bo Jingles |
+| Music | [Running Out of Time (looping)](https://opengameart.org/content/running-out-of-time-looping) | Eric Matyas |
+| Music | [Three Western Desert-like Tracks](https://opengameart.org/content/three-western-desert-like-tracks) | Bockanator |
+| Sound effects | [Free UI Click Sound Pack](https://assetstore.unity.com/packages/audio/sound-fx/free-ui-click-sound-pack-244644) | SwishSwoosh |
+
+All third-party assets belong to their respective creators and are used according to their applicable licenses.

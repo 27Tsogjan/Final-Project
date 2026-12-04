@@ -31,6 +31,11 @@ public class Mimic : Enemy {
     private float nextAttackTime;
     private float nextBiteTime;
 
+    protected override void Init() {
+        base.Init();
+        SetHealthBarVisible(false);
+    }
+
     protected override void Update() {
         if (!isActivated || isAttacking) {
             return;
@@ -91,6 +96,8 @@ public class Mimic : Enemy {
         if (isActivated) {
             return;
         }
+
+        SetHealthBarVisible(true);
 
         isActivated = true;
         Debug.Log("The mimic has awakened!");

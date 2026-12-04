@@ -22,6 +22,8 @@ public class ShopMenu : MonoBehaviour
     [Header("Category Tabs")]
     [SerializeField] private Button itemsButton;
     [SerializeField] private Button equipmentButton;
+    [SerializeField] private Button foodButton;
+    [SerializeField] private Button monsterDropsButtonutton;
     [SerializeField] private Text categoryHeaderText;
 
     [Header("Shop Item Details")]
@@ -33,7 +35,6 @@ public class ShopMenu : MonoBehaviour
 
     [Header("Shop Buttons")]
     [SerializeField] private Button buyButton;
-    [SerializeField] private Button closeButton;
 
     [Header("Other Menus")]
     [SerializeField] private PauseMenu pauseMenu;
@@ -43,6 +44,18 @@ public class ShopMenu : MonoBehaviour
 
     [Header("Shop Controls")]
     [SerializeField] private KeyCode toggleKey = KeyCode.U;
+
+    [Header("Equip After Purchase")]
+    [SerializeField] private GameObject equipPromptPanel;
+    [SerializeField] private Button equipNowButton;
+    [SerializeField] private Button keepInInventoryButton;
+
+    [Header("Use After Purchase")]
+    [SerializeField] private GameObject usePromptPanel;
+    [SerializeField] private Button useNowButton;
+    [SerializeField] private Button keepItemButton;
+
+    private Item pendingEquipItem;
 
     private ItemCategory currentCategory = ItemCategory.Items;
     private Item selectedItem;
@@ -65,10 +78,6 @@ public class ShopMenu : MonoBehaviour
             buyButton.onClick.AddListener(BuySelectedItem);
         }
 
-        if (closeButton != null) {
-            closeButton.onClick.AddListener(CloseShop);
-        }
-
         if (itemsButton != null) {
             itemsButton.onClick.AddListener(delegate { ShowCategory(ItemCategory.Items); });
         }
@@ -77,8 +86,36 @@ public class ShopMenu : MonoBehaviour
             equipmentButton.onClick.AddListener(delegate { ShowCategory(ItemCategory.Equipment); });
         }
 
+        if (foodButton != null) {
+            foodButton.onClick.AddListener(delegate { ShowCategory(ItemCategory.Food); });
+        }
+
         if (shopCanvas != null) {
             shopCanvas.enabled = false;
+        }
+
+        if (equipNowButton != null) {
+            equipNowButton.onClick.AddListener(EquipPurchasedItem);
+        }
+
+        if (keepInInventoryButton != null) {
+            keepInInventoryButton.onClick.AddListener(KeepPurchasedItem);
+        }
+
+        if (equipPromptPanel != null) {
+            equipPromptPanel.SetActive(false);
+        }
+
+        if (useNowButton != null) {
+            useNowButton.onClick.AddListener(UsePurchasedItem);
+        }
+
+        if (keepItemButton != null) {
+            keepItemButton.onClick.AddListener(KeepPurchasedItem);
+        }
+
+        if (usePromptPanel != null) {
+            usePromptPanel.SetActive(false);
         }
 
         ClearSelection();
@@ -168,36 +205,6 @@ public class ShopMenu : MonoBehaviour
         RefreshList();
     }
 
-    private void RefreshList() {
-        if (itemListParent == null || itemRowPrefab == null) {
-            return;
-        }
-
-        foreach (Transform child in itemListParent) {
-            // Hide first so the layout ignores old rows right away
-            child.gameObject.SetActive(false);
-            Destroy(child.gameObject);
-        }
-
-        if (shopItems == null) {
-            return;
-        }
-
-        foreach (Item item in shopItems) {
-            if (item == null || item.category != currentCategory) {
-                continue;
-            }
-
-            // Only sell gear the current character can actually use
-            if (!Inventory.IsUsableByCurrentCharacter(item)) {
-                continue;
-            }
-
-            ShopSlot row = Instantiate(itemRowPrefab, itemListParent);
-            row.Initialize(item, this);
-        }
-    }
-
     public void SelectItem(Item item) {
         if (item == null) {
             ClearSelection();
@@ -228,10 +235,54 @@ public class ShopMenu : MonoBehaviour
         }
     }
 
+    private void RefreshList() {
+        if (itemListParent == null || itemRowPrefab == null) {
+            return;
+        }
+
+        foreach (Transform child in itemListParent) {
+            // Hide first so the layout ignores the old rows right away
+            child.gameObject.SetActive(false);
+            Destroy(child.gameObject);
+        }
+
+        if (shopItems == null) {
+            return;
+        }
+
+        foreach (Item item in shopItems) {
+            if (item == null || item.category != currentCategory) {
+                continue;
+            }
+
+            if (!Inventory.IsUsableByCurrentCharacter(item)) {
+                continue;
+            }
+
+            ShopSlot row = Instantiate(itemRowPrefab, itemListParent);
+            row.Initialize(item, this);
+        }
+
+        RectTransform contentRect = itemListParent as RectTransform;
+
+        Canvas.ForceUpdateCanvases();
+
+        if (contentRect != null) {
+            LayoutRebuilder.ForceRebuildLayoutImmediate(contentRect);
+        }
+
+        Canvas.ForceUpdateCanvases();
+
+        // Start every tab at the top of its list
+        ScrollRect scroll = itemListParent.GetComponentInParent<ScrollRect>();
+
+        if (scroll != null) {
+            scroll.verticalNormalizedPosition = 1f;
+        }
+    }
+    
     private bool CanAfford(Item item) {
-        return item != null &&
-               Inventory.Singleton != null &&
-               Inventory.Singleton.gold >= item.buyPrice;
+        return (item != null && Inventory.Singleton != null && Inventory.Singleton.gold >= item.buyPrice);
     }
 
     private void BuySelectedItem() {
@@ -244,21 +295,132 @@ public class ShopMenu : MonoBehaviour
             return;
         }
 
-        bool added = Inventory.Singleton.AddItem(selectedItem);
+        Item purchasedItem = selectedItem;
+
+        bool added = Inventory.Singleton.AddItem(purchasedItem);
 
         if (added) {
-            Inventory.Singleton.gold -= selectedItem.buyPrice;
+            Inventory.Singleton.gold -= purchasedItem.buyPrice;
 
             UpdateGold();
+
+            Debug.Log("Purchased " + purchasedItem.name);
+
+            // Ask whether the player wants to equip purchased equipment
+            if (purchasedItem.itemType == ItemType.Equipment) {
+                pendingEquipItem = purchasedItem;
+
+                if (equipPromptPanel != null) {
+                    equipPromptPanel.SetActive(true);
+                }
+
+                if (buyButton != null) {
+                    buyButton.interactable = false;
+                }
+            }
+
+            // Ask whether the player wants to use a purchased recovery item
+            else if (purchasedItem.itemType == ItemType.Recovery) {
+                pendingEquipItem = purchasedItem;
+
+                if (usePromptPanel != null) {
+                    usePromptPanel.SetActive(true);
+                }
+
+                if (buyButton != null) {
+                    buyButton.interactable = false;
+                }
+            }
+
+            else if (buyButton != null) {
+                buyButton.interactable = CanAfford(selectedItem);
+            }
+        }
+        else {
+            Debug.Log("Could not purchase item. Inventory may be full.");
+        }
+    }
+    private void UsePurchasedItem() {
+        if (pendingEquipItem == null || Inventory.Singleton == null) {
+            return;
+        }
+
+        InventoryItem purchasedStack = null;
+
+        foreach (InventoryItem stack in Inventory.Singleton.GetItems()) {
+            if (stack.myItem == pendingEquipItem) {
+                purchasedStack = stack;
+                break;
+            }
+        }
+
+        if (purchasedStack == null) {
+            Debug.LogWarning("Purchased item could not be found in inventory.");
+            return;
+        }
+
+        if (Inventory.Singleton.UseItem(purchasedStack)) {
+            Debug.Log("Used " + pendingEquipItem.name);
+
+            pendingEquipItem = null;
+
+            if (usePromptPanel != null) {
+                usePromptPanel.SetActive(false);
+            }
 
             if (buyButton != null) {
                 buyButton.interactable = CanAfford(selectedItem);
             }
-
-            Debug.Log("Purchased " + selectedItem.name);
         }
-        else {
-            Debug.Log("Could not purchase item. Inventory may be full.");
+    }
+    
+    private void EquipPurchasedItem() {
+        if (pendingEquipItem == null || Inventory.Singleton == null) {
+            return;
+        }
+
+        InventoryItem purchasedStack = null;
+
+        foreach (InventoryItem stack in Inventory.Singleton.GetItems()) {
+            if (stack.myItem == pendingEquipItem) {
+                purchasedStack = stack;
+                break;
+            }
+        }
+
+        if (purchasedStack == null) {
+            Debug.LogWarning("Purchased equipment could not be found in inventory.");
+            return;
+        }
+
+        if (Inventory.Singleton.EquipItem(purchasedStack)) {
+            Debug.Log("Equipped " + pendingEquipItem.name);
+
+            pendingEquipItem = null;
+
+            if (equipPromptPanel != null) {
+                equipPromptPanel.SetActive(false);
+            }
+
+            if (buyButton != null) {
+                buyButton.interactable = CanAfford(selectedItem);
+            }
+        }
+    }
+
+    private void KeepPurchasedItem() {
+        pendingEquipItem = null;
+
+        if (equipPromptPanel != null) {
+            equipPromptPanel.SetActive(false);
+        }
+
+        if (usePromptPanel != null) {
+            usePromptPanel.SetActive(false);
+        }
+
+        if (buyButton != null) {
+            buyButton.interactable = CanAfford(selectedItem);
         }
     }
 
@@ -283,7 +445,7 @@ public class ShopMenu : MonoBehaviour
         }
 
         if (buyButton != null) {
-            buyButton.interactable = false;
+            buyButton.interactable = CanAfford(selectedItem);
         }
     }
 
