@@ -1,3 +1,7 @@
+/*  GuardedCastleDoor.cs
+    Allows entry into the castle only after all guards are defeated.
+*/
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

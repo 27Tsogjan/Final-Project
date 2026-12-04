@@ -153,7 +153,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 3
   speed: 0
-  g: 0
+  g: 3
+  monsterDrops:
+  - item: {fileID: 11400000, guid: 298b129d075ec40a3b6c2ad5e727a8ab, type: 2}
+    quantity: 0
+    dropChance: 10
+  - item: {fileID: 11400000, guid: dc9db702ccbf14be18b7b93051881c46, type: 2}
+    quantity: 1
+    dropChance: 10
+  - item: {fileID: 11400000, guid: 20ac983959fa2480a9db755e325d6570, type: 2}
+    quantity: 1
+    dropChance: 10
+  - item: {fileID: 11400000, guid: c1aa105898af34168a27e7b8890c386b, type: 2}
+    quantity: 1
+    dropChance: 25
+  - item: {fileID: 11400000, guid: f9cd3234957b74234af99e8ce89e6725, type: 2}
+    quantity: 1
+    dropChance: 15
+  - item: {fileID: 11400000, guid: 5c034eea0274145f5b547cf81ebd087c, type: 2}
+    quantity: 1
+    dropChance: 12
+  - item: {fileID: 11400000, guid: 735668890cce64c1a971cf0b55fdbc36, type: 2}
+    quantity: 1
+    dropChance: 8
   healthBar: {fileID: 3145486994623347910}
   pointA: {fileID: 0}
   pointB: {fileID: 0}

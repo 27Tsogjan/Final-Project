@@ -6,10 +6,6 @@
     https://www.youtube.com/watch?v=3qlRgICRoeA
 
     Adapted for this game project.
-
-    Audio files:
-    characterSelectionMusic
-    buttonClickSFX
 */
 
 using UnityEngine;

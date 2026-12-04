@@ -1,8 +1,5 @@
 /*  TreasureChest.cs
     Allows player to open treasure chests.
-
-    Audio files:
-    treasureChestOpenSFX
 */
 
 using System.Collections;
@@ -65,7 +62,7 @@ public class TreasureChest : Interactable
 
     private void OpenChest() {
         isOpen = true;
-        interactionMessage = "Empty";
+        interactionMessage = "";
 
         if (anim != null) {
             anim.SetTrigger("Open");

@@ -25,6 +25,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     private int baseMaxHealth;
     private float canTakeDamage;
+    private Coroutine regenRoutine;
+
     public int Health { get { return health; } set { health = value; } }
 
     // Health bar
@@ -77,19 +79,13 @@ public class PlayerHealth : MonoBehaviour, IDamageable
             return;
         }
 
-        int defense = 0;
-
-        if (Inventory.Singleton != null) {
-            defense = Inventory.Singleton.totalDefense;
-        }
-
         int finalDamage = damageAmount;
         Block block = GetComponent<Block>();
         if (block != null) {
             finalDamage = block.ReduceDamage(finalDamage);
         }
 
-        finalDamage = Mathf.Max(1, finalDamage - defense);
+        finalDamage = Mathf.Max(1, finalDamage);
 
         canTakeDamage = Time.time + damageCooldown;
         Health = Mathf.Max(0, Health - finalDamage);
@@ -121,6 +117,39 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         Debug.Log("Potion used! Player Health: " + Health);
         return true;
+    }
+
+    public bool StartRegen(int amountPerTick, float interval, float duration) {
+        if (amountPerTick <= 0 || interval <= 0f || duration <= 0f || health <= 0 || health >= maxHealth) {
+            return false;
+        }
+
+        // Drinking another one restarts the timer instead of stacking
+        if (regenRoutine != null) {
+            StopCoroutine(regenRoutine);
+        }
+
+        regenRoutine = StartCoroutine(RegenRoutine(amountPerTick, interval, duration));
+        Debug.Log("Regen started: +" + amountPerTick + " every " + interval + "s for " + duration + "s");
+        return true;
+    }
+
+    private IEnumerator RegenRoutine(int amountPerTick, float interval, float duration) {
+        float elapsed = 0f;
+
+        while (elapsed < duration) {
+            yield return new WaitForSeconds(interval);
+            elapsed += interval;
+
+            if (health <= 0) {
+                break;
+            }
+
+            health = Mathf.Min(health + amountPerTick, maxHealth);
+            UpdateHealthBar();
+        }
+
+        regenRoutine = null;
     }
 
     private void Die() {

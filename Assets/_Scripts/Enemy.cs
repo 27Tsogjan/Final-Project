@@ -1,8 +1,6 @@
 /*  Enemy.cs
     Enemy base class.
 
-    @Janice: we'll need monster assets for both idle and in battle.
-
     Reference:
     Davis, Micha L. "Modular Enemies Using Abstract Classes and Interfaces in Unity." Medium.
     https://micha-l-davis.medium.com/modular-enemies-using-abstract-classes-and-interfaces-in-unity-6fa833057ecc
@@ -27,6 +25,18 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     protected float speed;
     [SerializeField]
     protected int g;
+
+    [System.Serializable]
+    protected class MonsterDrop {
+        public Item item;
+        public int quantity = 1;
+
+        [Range(0, 100)]
+        public int dropChance = 50;
+    }
+
+    [Header("Monster Drops")]
+    [SerializeField] protected List<MonsterDrop> monsterDrops = new List<MonsterDrop>();
 
     [Header("Enemy Health Bar")]
     [SerializeField] protected Slider healthBar;
@@ -169,6 +179,13 @@ public abstract class Enemy : MonoBehaviour, IDamageable
 
         if (Health <= 0) {
             isDead = true;
+            Debug.Log("Enemy defeated! Calling DropMonsterItems()");
+            DropMonsterItems();
+
+            if (Inventory.Singleton != null && g > 0) {
+            Inventory.Singleton.AddGold(g);
+            Debug.Log(name + " dropped " + g + " gold");
+            }
 
             // Midboss event upon defeat
             MidbossCombat midboss = GetComponent<MidbossCombat>();
@@ -186,7 +203,54 @@ public abstract class Enemy : MonoBehaviour, IDamageable
         }
     }
 
-    protected virtual void Attack() {
+    private void DropMonsterItems() {
+        Debug.Log("DropMonsterItems called! Drop count: " + monsterDrops.Count);
+        if (Inventory.Singleton == null) {
+            Debug.LogError("Monster drop failed: Inventory.Singleton is null!");
+            return;
+        }
+
+        foreach (MonsterDrop drop in monsterDrops) {
+            Debug.Log("Checking drop: " + drop.item + " | Chance: " + drop.dropChance);
+            if (drop.item == null || drop.quantity <= 0) {
+                Debug.Log("Checking drop: " + drop.item + " | Chance: " + drop.dropChance);
+                Debug.LogWarning("Monster drop skipped: Missing item or invalid quantity.");
+                continue;
+            }
+
+            int roll = Random.Range(0, 100);
+
+            Debug.Log("Drop roll for " + drop.item.name + ": " + roll + " / Chance: " + drop.dropChance);
+
+            if (roll >= drop.dropChance) {
+                Debug.Log(drop.item.name + " did not drop.");
+                continue;
+            }
+
+            bool added = Inventory.Singleton.AddItem(drop.item, drop.quantity);
+
+            Debug.Log(added
+                ? drop.item.name + " successfully added to inventory!"
+                : drop.item.name + " failed to add to inventory!");
+        }
     }
+
+    // Shows or hides the enemy's health bar (used by the mimic until it wakes up)
+    protected void SetHealthBarVisible(bool visible) {
+        if (healthBar == null) {
+            return;
+        }
+
+        Canvas barCanvas = healthBar.GetComponentInParent<Canvas>();
+
+        if (barCanvas != null) {
+            barCanvas.enabled = visible;
+        }
+        else {
+            healthBar.gameObject.SetActive(visible);
+        }
+    }
+    
+    protected virtual void Attack() {}
 }
     

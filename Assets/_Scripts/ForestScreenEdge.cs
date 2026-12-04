@@ -1,3 +1,7 @@
+/*  ForestSceneEdge.cs
+    Switches Forest sections and triggers dialogue at each transition.
+*/
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

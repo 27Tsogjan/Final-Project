@@ -1,3 +1,7 @@
+/*  Room.cs
+    Allows the player to enter the next room through a door.
+*/
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

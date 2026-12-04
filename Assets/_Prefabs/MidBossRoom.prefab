@@ -3080,6 +3080,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 5935126877910854404}
     m_Modifications:
+    - target: {fileID: 1306780011349970968, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1306780011349970968, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2710202199312586976, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
       propertyPath: m_Name
       value: big_zombie_idle_anim_f0
@@ -3102,7 +3110,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2710202199312586979, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2710202199312586979, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
       propertyPath: m_LocalRotation.w

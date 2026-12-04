@@ -1,3 +1,8 @@
+/*  Room.cs
+    Creates and manages room progression, randomizes rooms, and load boss rooms.
+    Positions player at correct entry point.
+*/
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

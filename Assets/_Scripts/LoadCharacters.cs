@@ -31,6 +31,9 @@ public class LoadCharacters : MonoBehaviour
         knightPortrait.SetActive(selectedCharacter == 0);
         archerPortrait.SetActive(selectedCharacter == 1);
 
+        Debug.Log("Knight portrait: " + knightPortrait.name + " active=" + knightPortrait.activeSelf, knightPortrait);
+        Debug.Log("Archer portrait: " + archerPortrait.name + " active=" + archerPortrait.activeSelf, archerPortrait);
+
         GameObject prefab = characterPrefabs[selectedCharacter];
         GameObject clone = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
         clone.SetActive(true);

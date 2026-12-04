@@ -1,11 +1,6 @@
 /*  GameManager.cs
     Manages overall game state.
-    Communicates with MenuManager.cs for scene transitions.
-
-    @Janice: 
-        Audio files:
-        explorationMusic
-        
+    Communicates with MenuManager.cs for scene transitions.        
 */
 
 using UnityEngine;
@@ -67,7 +62,7 @@ public class GameManager : MonoBehaviour {
             return;
         }
         _gameIsOver = true;
-        Time.timeScale = 1f;
+        Time.timeScale = 0f;
 
         if (menuManager != null) {
             menuManager.OpenWinScreen();

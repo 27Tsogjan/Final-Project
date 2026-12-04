@@ -1,8 +1,5 @@
 /*  FeedbackNotification.cs
     Allows player to collect items.
-
-    Audio files:
-    collectSFX
 */
 
 using System.Collections;

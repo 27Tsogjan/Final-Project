@@ -1,9 +1,5 @@
 /*  Door.cs
     Allows player to open and close doors.
-
-    Audio files:
-    doorOpenSFX
-    doorCloseSFX
 */
 
 using System.Collections;

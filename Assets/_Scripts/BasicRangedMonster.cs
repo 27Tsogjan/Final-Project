@@ -1,6 +1,5 @@
 /*  BasicRangedMonster.cs
     Battle logic for elite ranged monster.
-    Has .
 
     Reference:
     Davis, Micha L. "Creating Enemy Attack Behavior in Unity." Medium.

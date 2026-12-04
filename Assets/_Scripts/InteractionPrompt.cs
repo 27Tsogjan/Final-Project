@@ -15,12 +15,17 @@ public class InteractionPrompt : MonoBehaviour
         promptText.gameObject.SetActive(false);
     }
 
-    public void ShowPrompt(string message) {
-        promptText.text = message;
-        promptText.gameObject.SetActive(true);
-    }
-
     public void HidePrompt() {
         promptText.gameObject.SetActive(false);
+    }
+
+    public void ShowPrompt(string message) {
+        if (string.IsNullOrEmpty(message)) {
+            HidePrompt();
+            return;
+        }
+
+        promptText.text = message;
+        promptText.gameObject.SetActive(true);
     }
 }

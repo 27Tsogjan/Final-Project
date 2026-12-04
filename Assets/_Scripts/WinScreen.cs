@@ -1,18 +1,5 @@
 /*  WinScreen.cs
     Boss has been defeated, player has won the game.
-
-    @Janice: 
-        Title Screen: Scene 0
-        Character Select Screen: Scene 1
-        Main Game: Scene 2
-        Game Over: Scene 3
-        Win Screen: Scene 4
-
-        Audio files:
-        winScreenMusic
-        buttonClickSFX
-
-        Invokes may need to be changed, depending on audio clip length
 */
 
 using UnityEngine;

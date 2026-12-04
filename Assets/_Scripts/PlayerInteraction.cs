@@ -14,8 +14,7 @@ public class PlayerInteraction : MonoBehaviour
     private void Update() {
         RemoveInvalidInteractables();
 
-        if (Input.GetKeyDown(KeyCode.E))
-{
+        if (Input.GetKeyDown(KeyCode.E)) {
             Debug.Log("E pressed. Nearby interactables: " + nearbyInteractables.Count);
             Interactable closest = GetClosestInteractable();
 

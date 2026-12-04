@@ -40,7 +40,6 @@ public class Inventory : MonoBehaviour
     public Item LastSpawnedItem { get; private set; }
 
     public int gold;
-    public int totalDefense;
     public int totalAttack;
     public int totalHealth;
 
@@ -138,6 +137,15 @@ public class Inventory : MonoBehaviour
         return true;
     }
 
+    public void AddGold(int amount) {
+        if (amount <= 0) {
+            return;
+        }
+
+        gold += amount;
+        RefreshMenu();
+    }
+
     public bool HasItem(Item item) {
         if (item == null) {
             return false;
@@ -150,6 +158,24 @@ public class Inventory : MonoBehaviour
         }
 
         return false;
+    }
+
+    public bool CanAddItem(Item item) {
+        if (item == null || !IsUsableByCurrentCharacter(item)) {
+            return false;
+        }
+
+        if (item.itemType == ItemType.Coin) {
+            return true;
+        }
+
+        foreach (InventoryItem stack in inventoryItems) {
+            if (stack.myItem == item) {
+                return true;
+            }
+        }
+
+        return inventoryItems.Count < maxItemStacks;
     }
 
     public List<InventoryItem> GetItems() {
@@ -175,11 +201,24 @@ public class Inventory : MonoBehaviour
             return false;
         }
 
-        if (stack.myItem.itemType == ItemType.HealthPotion) {
+        if (stack.myItem.itemType == ItemType.Recovery) {
             PlayerHealth playerHealth = FindObjectOfType<PlayerHealth>();
 
-            if (playerHealth == null ||
-                !playerHealth.RestoreHealth(stack.myItem.healthRestore)) {
+            if (playerHealth == null) {
+                return false;
+            }
+
+            Item potion = stack.myItem;
+            bool used;
+
+            if (potion.regenDuration > 0f) {
+                used = playerHealth.StartRegen(potion.regenAmountPerTick, potion.regenTickInterval, potion.regenDuration);
+            }
+            else {
+                used = playerHealth.RestoreHealth(potion.healthRestore);
+            }
+
+            if (!used) {
                 return false;
             }
 
@@ -196,7 +235,7 @@ public class Inventory : MonoBehaviour
 
         return false;
     }
-
+    
     public bool EquipItem(InventoryItem stack) {
         if (stack == null || stack.myItem == null) {
             return false;
@@ -239,12 +278,7 @@ public class Inventory : MonoBehaviour
         GameObject newEquipment = null;
 
         if (item.equipmentPrefab != null) {
-            newEquipment = Instantiate(
-                item.equipmentPrefab,
-                equipmentPoint.position,
-                equipmentPoint.rotation,
-                equipmentPoint
-            );
+            newEquipment = Instantiate(item.equipmentPrefab, equipmentPoint.position, equipmentPoint.rotation, equipmentPoint);
         }
 
         equippedItems[tag] = item;
@@ -280,7 +314,6 @@ public class Inventory : MonoBehaviour
     }
 
     public void UpdateEquipmentStats() {
-        totalDefense = 0;
         totalAttack = 0;
         totalHealth = 0;
 
@@ -289,7 +322,6 @@ public class Inventory : MonoBehaviour
                 continue;
             }
 
-            totalDefense += item.defenseBonus;
             totalAttack += item.attackBonus;
             totalHealth += item.healthBonus;
         }

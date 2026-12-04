@@ -1,25 +1,22 @@
 /*  PauseMenu.cs
     Creates a pause menu.
-
-    @Janice: 
-        Title Screen: Scene 0
-        Character Select Screen: Scene 1
-        Main Game: Scene 2
-        Game Over: Scene 3
-        Win Screen: Scene 4
-
-
-        Audio files:
-        buttonClickSFX
 */
 
 using UnityEngine.SceneManagement;
 using UnityEngine;
 
-public class PauseMenu : MonoBehaviour 
+public class PauseMenu : MonoBehaviour
 {
     public GameObject pauseMenu;
     public AudioClip buttonClickSFX;
+
+    [SerializeField] private InventoryToggle inventoryToggle;
+
+    public bool IsPauseMenuOpen {
+        get {
+            return pauseMenu != null && pauseMenu.activeSelf;
+        }
+    }
 
     private void Update() {
         if (!Input.GetKeyDown(KeyCode.Escape) || pauseMenu == null) {
@@ -30,6 +27,12 @@ public class PauseMenu : MonoBehaviour
         if (GameManager.Instance != null && GameManager.Instance.GameIsOver) {
             return;
         }
+
+        // Don't allow pausing while the shop or inventory is open
+        if (InventoryToggle.IsOpen || ShopMenu.IsOpen) {
+            return;
+        }
+
 
         if (pauseMenu.activeSelf) {
             Continue();
@@ -56,7 +59,13 @@ public class PauseMenu : MonoBehaviour
         PlayButtonSound();
 
         pauseMenu.SetActive(false);
-        Time.timeScale = 1f;
+
+        if (inventoryToggle != null && inventoryToggle.IsInventoryOpen) {
+            Time.timeScale = 0f;
+        }
+        else {
+            Time.timeScale = 1f;
+        }
     }
 
     public void LoadRestart() {

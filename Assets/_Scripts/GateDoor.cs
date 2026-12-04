@@ -1,3 +1,7 @@
+/*  GateDoor.cs
+    Unlocks the final boss door when the player has the required key.
+*/
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

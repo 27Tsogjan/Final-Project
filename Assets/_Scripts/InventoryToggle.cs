@@ -1,20 +1,29 @@
 /*  InventoryToggle.cs
     Controls the inventory menu and its item list.
+    Pauses the game while the menu is open.
 
     System is inspired by Final Fantasy VII Rebirth
 */
 
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
-using UnityEngine.EventSystems;
 
 public class InventoryToggle : MonoBehaviour
 {
+    // Other scripts can check this to ignore input or block other menus while the inventory is open
+    public static bool IsOpen { get; private set; }
+
+
+    // Kept so PauseMenu.cs and any other script using the older name still compile
+    public bool IsInventoryOpen { get { return IsOpen; } }
+
     [Header("Menu")]
     public Canvas inventoryCanvas;
+    [SerializeField] private PauseMenu pauseMenu;
     public KeyCode toggleKey = KeyCode.I;
     public bool startOpen = false;
+    public bool pauseGameWhenOpen = true;
+    public bool useNumberKeys = true;
 
     [Header("Item List")]
     [SerializeField] private Transform itemListParent;
@@ -23,7 +32,10 @@ public class InventoryToggle : MonoBehaviour
     [Header("Category Buttons")]
     [SerializeField] private Button itemsButton;
     [SerializeField] private Button equipmentButton;
+    [SerializeField] private Button foodButton;
+    [SerializeField] private Button monsterDropsButton;
     [SerializeField] private Button keyItemsButton;
+
 
     [Header("Category Header")]
     [SerializeField] private Text categoryHeaderText;
@@ -37,24 +49,30 @@ public class InventoryToggle : MonoBehaviour
     [Header("Item Actions")]
     [SerializeField] private Button useButton;
     [SerializeField] private Button equipButton;
+    [SerializeField] private Button sellButton;
 
     [Header("Gold")]
     [SerializeField] private Text goldText;
 
     private ItemCategory currentCategory = ItemCategory.Items;
     private InventoryItem selectedItem;
+    private float previousTimeScale = 1f;
 
     private void Start() {
-        if (inventoryCanvas != null) {
-            inventoryCanvas.enabled = startOpen;
-        }
-
         if (itemsButton != null) {
             itemsButton.onClick.AddListener(delegate { ShowCategory(ItemCategory.Items); });
         }
 
+        if (foodButton != null) {
+            foodButton.onClick.AddListener(delegate { ShowCategory(ItemCategory.Food); });
+        }
+
         if (equipmentButton != null) {
             equipmentButton.onClick.AddListener(delegate { ShowCategory(ItemCategory.Equipment); });
+        }
+
+        if (monsterDropsButton != null) {
+            monsterDropsButton.onClick.AddListener(delegate { ShowCategory(ItemCategory.MonsterDrops); });
         }
 
         if (keyItemsButton != null) {
@@ -69,30 +87,45 @@ public class InventoryToggle : MonoBehaviour
             equipButton.onClick.AddListener(EquipSelectedItem);
         }
 
-        Debug.Log("InventoryToggle Start | items:" + (itemsButton != null) +
-                " equipment:" + (equipmentButton != null) +
-                " keys:" + (keyItemsButton != null) +
-                " header:" + (categoryHeaderText != null) +
-                " listParent:" + (itemListParent != null) +
-                " rowPrefab:" + (itemRowPrefab != null), this);
+        if (sellButton != null) {
+            sellButton.onClick.AddListener(SellSelectedItem);
+        }
 
         ShowCategory(ItemCategory.Items);
+        SetMenuOpen(startOpen);
+    }
+
+    // Never leave the game frozen if this object is disabled or destroyed while open
+    private void OnDisable() {
+        if (IsOpen && pauseGameWhenOpen) {
+            Time.timeScale = previousTimeScale;
+        }
+
+        IsOpen = false;
     }
 
     private void Update() {
+        if (GameManager.Instance != null && GameManager.Instance.GameIsOver) {
+            return;
+        }
+        
         if (inventoryCanvas == null) {
             return;
         }
 
+        // Don't open the inventory while the shop or pause menu is open.
+        // Still allow the I key to close the inventory if it is already open.
         if (Input.GetKeyDown(toggleKey)) {
-            inventoryCanvas.enabled = !inventoryCanvas.enabled;
-
-            if (inventoryCanvas.enabled) {
-                RefreshInventory();
+            if (IsOpen) {
+                SetMenuOpen(false);
+            }
+            else if (!ShopMenu.IsOpen &&
+                    (pauseMenu == null || !pauseMenu.IsPauseMenuOpen)) {
+                SetMenuOpen(true);
             }
         }
 
-        if (!inventoryCanvas.enabled) {
+        if (!inventoryCanvas.enabled || !useNumberKeys) {
             return;
         }
 
@@ -101,42 +134,45 @@ public class InventoryToggle : MonoBehaviour
             ShowCategory(ItemCategory.Items);
         }
         else if (Input.GetKeyDown(KeyCode.Alpha2)) {
-            ShowCategory(ItemCategory.Equipment);
+            ShowCategory(ItemCategory.Food);
         }
         else if (Input.GetKeyDown(KeyCode.Alpha3)) {
-            ShowCategory(ItemCategory.KeyItems);
+            ShowCategory(ItemCategory.Equipment);
         }
-
-        // Temporary: prints what the mouse click actually hits
-        if (Input.GetMouseButtonDown(0)) {
-            LogClickTarget();
+        else if (Input.GetKeyDown(KeyCode.Alpha4)) {
+            ShowCategory(ItemCategory.MonsterDrops);
+        }
+        else if (Input.GetKeyDown(KeyCode.Alpha5)) {
+            ShowCategory(ItemCategory.KeyItems);
         }
     }
 
-    private void LogClickTarget() {
-        if (EventSystem.current == null) {
-            Debug.Log("Click hit: no EventSystem in the scene");
+    private void SetMenuOpen(bool open) {
+        if (inventoryCanvas == null) {
             return;
         }
 
-        PointerEventData data = new PointerEventData(EventSystem.current);
-        data.position = Input.mousePosition;
+        bool wasOpen = IsOpen;
 
-        List<RaycastResult> results = new List<RaycastResult>();
-        EventSystem.current.RaycastAll(data, results);
+        inventoryCanvas.enabled = open;
+        IsOpen = open;
 
-        if (results.Count == 0) {
-            Debug.Log("Click hit: nothing");
+        if (open) {
+            if (!wasOpen && pauseGameWhenOpen) {
+                // Remember the old value so another pause (like the pause menu) isn't undone by closing
+                previousTimeScale = Time.timeScale;
+                Time.timeScale = 0f;
+            }
+
+            RefreshInventory();
         }
-        else {
-            Debug.Log("Click hit: " + results[0].gameObject.name +
-                    " (canvas: " + results[0].module.name + ")");
+
+        else if (wasOpen && pauseGameWhenOpen) {
+            Time.timeScale = previousTimeScale;
         }
     }
-    public void ShowCategory(ItemCategory category) {
-        Debug.Log("ShowCategory: " + category + " | stacks in inventory: " +
-          (Inventory.Singleton != null ? Inventory.Singleton.GetItems().Count : -1), this);
 
+    public void ShowCategory(ItemCategory category) {
         currentCategory = category;
         selectedItem = null;
 
@@ -148,11 +184,44 @@ public class InventoryToggle : MonoBehaviour
         RefreshInventory();
     }
 
-    // Turns KeyItems into "Key Items" for the header bar
+private void UpdateActionButtons()
+{
+    bool hasItem = selectedItem != null && selectedItem.myItem != null;
+
+    if (useButton != null)
+    {
+        useButton.interactable =
+            hasItem &&
+            (currentCategory == ItemCategory.Items ||
+             currentCategory == ItemCategory.Food);
+    }
+
+    if (equipButton != null)
+    {
+        equipButton.interactable =
+            hasItem &&
+            currentCategory == ItemCategory.Equipment;
+    }
+
+    if (sellButton != null)
+    {
+        sellButton.interactable =
+            hasItem &&
+            (currentCategory == ItemCategory.Items ||
+             currentCategory == ItemCategory.Food ||
+             currentCategory == ItemCategory.Equipment ||
+             currentCategory == ItemCategory.MonsterDrops);
+    }
+}
+
+   // Turns KeyItems into "Key Items" for the header bar
     private string FormatCategoryName(ItemCategory category) {
         switch (category) {
             case ItemCategory.KeyItems:
                 return "Key Items";
+
+            case ItemCategory.MonsterDrops:
+                return "Monster Drops";
 
             default:
                 return category.ToString();
@@ -165,6 +234,8 @@ public class InventoryToggle : MonoBehaviour
         }
 
         foreach (Transform child in itemListParent) {
+            // Hide first so the layout ignores old rows right away (Destroy waits until end of frame)
+            child.gameObject.SetActive(false);
             Destroy(child.gameObject);
         }
 
@@ -177,7 +248,6 @@ public class InventoryToggle : MonoBehaviour
             row.Initialize(stack, this);
         }
 
-        Debug.Log("Refresh | tab: " + currentCategory);
         UpdateGold();
         UpdateActionButtons();
     }
@@ -231,23 +301,6 @@ public class InventoryToggle : MonoBehaviour
         UpdateActionButtons();
     }
 
-    private void UpdateActionButtons() {
-        bool hasSelection = selectedItem != null && selectedItem.myItem != null;
-
-        if (useButton != null) {
-            useButton.gameObject.SetActive(
-                hasSelection && selectedItem.myItem.itemType == ItemType.HealthPotion
-            );
-        }
-        if (equipButton != null) {
-            equipButton.gameObject.SetActive(
-                hasSelection &&
-                selectedItem.myItem.itemType == ItemType.Equipment &&
-                Inventory.IsUsableByCurrentCharacter(selectedItem.myItem)
-            );
-        }
-    }
-
     private void UseSelectedItem() {
         if (Inventory.Singleton != null && selectedItem != null) {
             Inventory.Singleton.UseItem(selectedItem);
@@ -267,6 +320,40 @@ public class InventoryToggle : MonoBehaviour
         }
     }
 
+private void SellSelectedItem()
+{
+    if (Inventory.Singleton == null ||
+        selectedItem == null ||
+        selectedItem.myItem == null)
+        return;
+
+    Item data = selectedItem.myItem;
+
+    if (data.category == ItemCategory.KeyItems || data.sellPrice <= 0)
+        return;
+
+    Inventory.Singleton.AddGold(data.sellPrice);
+
+    Inventory.Singleton.RemoveItem(selectedItem);
+
+    // If the stack is empty, clear the selection.
+    if (selectedItem.quantity <= 0)
+    {
+        selectedItem = null;
+        ClearDetails();
+    }
+    else
+    {
+        // Update the displayed quantity immediately.
+        if (detailsQuantity != null)
+        {
+            detailsQuantity.text = "Quantity: " + selectedItem.quantity;
+        }
+    }
+
+    RefreshInventory();
+    UpdateGold();
+}
     private void UpdateGold() {
         if (goldText != null && Inventory.Singleton != null) {
             goldText.text = Inventory.Singleton.gold.ToString();

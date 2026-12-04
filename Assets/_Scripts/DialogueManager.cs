@@ -28,9 +28,12 @@ public class DialogueManager : MonoBehaviour
     public bool moveNext;
     public GameObject moveNextButton;
 
+    public GameObject skipButton;
+
     public Canvas dialogueCanvas;
 
     private bool isShowing = false;
+    private bool skipRequested = false;
 
     private void Awake() {
         instance = this;
@@ -38,6 +41,15 @@ public class DialogueManager : MonoBehaviour
 
     public void MoveNext() {
         moveNext = true;
+    }
+
+    // Called by the Skip button. Jumps straight to the end of the current conversation.
+    public void SkipDialogue() {
+        if (!isShowing) {
+            return;
+        }
+
+        skipRequested = true;
     }
 
     public void ShowDialogue(NPCManager nPCManager) {

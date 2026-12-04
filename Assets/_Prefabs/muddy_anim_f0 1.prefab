@@ -154,7 +154,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 3
   speed: 0
-  g: 0
+  g: 4
+  monsterDrops:
+  - item: {fileID: 11400000, guid: 00e6d88d32cfb459b8df1298e9488d22, type: 2}
+    quantity: 1
+    dropChance: 55
+  - item: {fileID: 11400000, guid: 91e16947f04a54d2aaad9b68a53574ec, type: 2}
+    quantity: 1
+    dropChance: 20
+  - item: {fileID: 11400000, guid: 698a831b23ea543a5a8bbb195c2c2d0e, type: 2}
+    quantity: 1
+    dropChance: 10
   healthBar: {fileID: 3338515544543332482}
   pointA: {fileID: 0}
   pointB: {fileID: 0}
@@ -164,7 +174,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 4918495303741604309, guid: 6d5de14130882064f9d2acda252925dc, type: 3}
   firePoint: {fileID: 7766392796383444776}
   rangedDamage: 5
-  projectileSpeed: 8
+  projectileSpeed: 5
   audioSource: {fileID: 0}
   rangedSound: {fileID: 0}
 --- !u!1001 &7405725518738281556

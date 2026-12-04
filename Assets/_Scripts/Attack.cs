@@ -15,10 +15,15 @@ using UnityEngine;
 public class Attack : MonoBehaviour {
     [SerializeField] private int damage = 1;
 
-    void OnTriggerEnter(Collider other) {
+    private void OnTriggerEnter(Collider other) {
         IDamageable hit = other.GetComponent<IDamageable>();
         if (hit != null) {
-            hit.Damage(damage);
+            int bonusDamage = 0;
+
+            if (Inventory.Singleton != null) {
+                bonusDamage = Inventory.Singleton.totalAttack;
+            }
+            hit.Damage(damage + bonusDamage);
         }
     }
 }

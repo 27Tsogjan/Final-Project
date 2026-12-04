@@ -6,10 +6,6 @@
     https://www.daggerhartlab.com/unity-audio-and-sound-manager-singleton-script/
 
     Adapted for this game project.
-
-    @Janice:
-        mainMenuMusic
-        winScreenMusic
 */
 
 using System.Collections;

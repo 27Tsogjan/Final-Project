@@ -1,3 +1,7 @@
+/*  Room.cs
+    Creates and manages room entry points, random room spawns, and spawn placement.
+*/
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

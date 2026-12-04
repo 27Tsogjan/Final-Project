@@ -3049,6 +3049,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 5935126877910854404}
     m_Modifications:
+    - target: {fileID: 819749312929395739, guid: da9404f4e56c78840af4abf54cc7ff5d, type: 3}
+      propertyPath: npcName
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 4309441045581582619, guid: da9404f4e56c78840af4abf54cc7ff5d, type: 3}
       propertyPath: m_RootOrder
       value: 9
@@ -3063,7 +3067,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4309441045581582619, guid: da9404f4e56c78840af4abf54cc7ff5d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4309441045581582619, guid: da9404f4e56c78840af4abf54cc7ff5d, type: 3}
       propertyPath: m_LocalRotation.w
