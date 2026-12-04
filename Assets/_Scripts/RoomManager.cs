@@ -18,6 +18,9 @@ public class RoomManager : MonoBehaviour
     public GameObject gateRoom;
     public GameObject finalBossRoom;
 
+    [Header("Reward Notification")]
+    public RewardNotification rewardNotification;
+
     [Header("Generic rooms before the midboss")]
     public int minRooms = 6;
     public int maxRooms = 8;
@@ -25,6 +28,8 @@ public class RoomManager : MonoBehaviour
     [Header("Generic rooms between the midboss and the gate")]
     public int minRoomsAfter = 2;
     public int maxRoomsAfter = 3;
+
+    
 
     private GameObject currentRoom;
     private int lastIndex = -1;

@@ -29,6 +29,24 @@ public class Room : MonoBehaviour
     public float minDistanceBetweenSpawns = 1.5f;
     public float obstacleCheckSize = 0.6f;
 
+    [Header("Room Clear Rewards")]
+    public int minGoldReward = 10;
+    public int maxGoldReward = 25;
+
+    [Header("Room Clear Notification")]
+    public bool disableClearNotification = false;
+    public string clearNotificationMessage = "You cleared the room!";
+    public string midbossNotificationMessage = "You defeated the Midboss! You got the Demon Lord Room Key.";
+
+    [Range(0, 100)]
+    public int itemRewardChance = 100;
+
+    public Item[] possibleRewardItems;
+    public int minItemQuantity = 1;
+    public int maxItemQuantity = 1;
+
+    private bool rewardGiven;
+
     public Transform GetEntry(DoorSide side) {
         Transform t = null;
 
@@ -42,30 +60,108 @@ public class Room : MonoBehaviour
         return t != null ? t : entryPoint;
     }
 
-    private void Start() {
-        if (possibleSpawns == null || possibleSpawns.Length == 0) {
+    private IEnumerator Start() {
+        if (possibleSpawns != null && possibleSpawns.Length > 0) {
+            Physics.SyncTransforms();
+
+            int count = Random.Range(Mathf.Min(minSpawns, maxSpawns), Mathf.Max(minSpawns, maxSpawns) + 1);
+
+            List<Vector3> used = new List<Vector3>();
+
+            for (int i = 0; i < count; i++) {
+                Vector3 pos;
+
+                if (!TryFindSpot(used, out pos)) {
+                    continue;
+                }
+
+                GameObject prefab = possibleSpawns[Random.Range(0, possibleSpawns.Length)];
+
+                if (prefab != null) {
+                    Instantiate(prefab, pos, Quaternion.identity, transform);
+                    used.Add(pos);
+                }
+            }
+        }
+
+        // Wait one frame so newly spawned enemies can initialize.
+        yield return null;
+
+        Enemy[] roomEnemies = GetComponentsInChildren<Enemy>(true);
+
+        // No enemies means there is no room-clear reward.
+        if (roomEnemies.Length == 0) {
+            yield break;
+        }
+
+        // Wait until every enemy in this room is defeated.
+        while (true) {
+            bool enemiesAlive = false;
+
+            foreach (Enemy enemy in roomEnemies) {
+                if (enemy != null && enemy.Health > 0) {
+                    enemiesAlive = true;
+                    break;
+                }
+            }
+
+            if (!enemiesAlive) {
+                break;
+            }
+
+            yield return null;
+        }
+
+        // Wait for enemy to disappear
+        yield return new WaitForSeconds(.5f);
+        GiveRoomClearReward();
+    }
+
+    private void GiveRoomClearReward() {
+        if (rewardGiven || Inventory.Singleton == null) {
             return;
         }
 
-        Physics.SyncTransforms();
+        rewardGiven = true;
 
-        int count = Random.Range(minSpawns, maxSpawns + 1);
-        List<Vector3> used = new List<Vector3>();
+        int gold = Random.Range(
+            Mathf.Min(minGoldReward, maxGoldReward),
+            Mathf.Max(minGoldReward, maxGoldReward) + 1
+        );
 
-        for (int i = 0; i < count; i++) {
-            Vector3 pos;
+        Inventory.Singleton.AddGold(gold);
 
-            if (!TryFindSpot(used, out pos)) {
-                continue;   // no free spot found, skip this one
-            }
+        // Show notification unless disabled for this room.
+        if (!disableClearNotification && RoomManager.Instance != null && RoomManager.Instance.rewardNotification != null) {
 
-            GameObject prefab = possibleSpawns[Random.Range(0, possibleSpawns.Length)];
+            RoomManager.Instance.rewardNotification.ShowNotification(gold, clearNotificationMessage);
+        }
 
-            if (prefab != null) {
-                Instantiate(prefab, pos, Quaternion.identity, transform);
-                used.Add(pos);
+        if (possibleRewardItems == null || possibleRewardItems.Length == 0) {
+            return;
+        }
+
+        if (Random.Range(0, 100) >= itemRewardChance) {
+            return;
+        }
+
+        List<Item> availableItems = new List<Item>();
+
+        foreach (Item item in possibleRewardItems) {
+            if (item != null && Inventory.Singleton.CanAddItem(item)) {
+                availableItems.Add(item);
             }
         }
+
+        if (availableItems.Count == 0) {
+            return;
+        }
+
+        Item reward = availableItems[Random.Range(0, availableItems.Count)];
+
+        int quantity = Random.Range(Mathf.Min(minItemQuantity, maxItemQuantity), Mathf.Max(minItemQuantity, maxItemQuantity) + 1);
+
+        Inventory.Singleton.AddItem(reward, quantity);
     }
 
     private bool TryFindSpot(List<Vector3> used, out Vector3 result) {

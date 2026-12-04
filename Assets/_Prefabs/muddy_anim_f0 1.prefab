@@ -173,7 +173,7 @@ MonoBehaviour:
   rangedRange: 5
   projectilePrefab: {fileID: 4918495303741604309, guid: 6d5de14130882064f9d2acda252925dc, type: 3}
   firePoint: {fileID: 7766392796383444776}
-  rangedDamage: 5
+  rangedDamage: 3
   projectileSpeed: 5
   audioSource: {fileID: 0}
   rangedSound: {fileID: 0}

@@ -546,6 +546,12 @@ MonoBehaviour:
   minDistanceFromEntries: 3
   minDistanceBetweenSpawns: 1.5
   obstacleCheckSize: 0.6
+  minGoldReward: 10
+  maxGoldReward: 25
+  itemRewardChance: 100
+  possibleRewardItems: []
+  minItemQuantity: 1
+  maxItemQuantity: 1
 --- !u!1 &5935126877949541127
 GameObject:
   m_ObjectHideFlags: 0
