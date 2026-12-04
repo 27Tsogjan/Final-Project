@@ -73,9 +73,17 @@ public class DialogueManager : MonoBehaviour
             content.text += character;
             yield return new WaitForSeconds(IsPunctuation(character) ? punctuationDelay : characterDelay);
 
+            if (skipRequested) {
+                break;
+            }
+
             if (content.textInfo.wordCount >= maxWords && (character == ' ' || IsPunctuation(character) || character == ',')) {
                 moveNextButton.SetActive(true);
-                yield return new WaitUntil(() => moveNext);
+                yield return new WaitUntil(() => moveNext || skipRequested);
+
+                if (skipRequested) {
+                break;
+                }
 
                 content.text = "";
                 moveNextButton.SetActive(false);
@@ -83,12 +91,15 @@ public class DialogueManager : MonoBehaviour
             }
         }
 
-        moveNextButton.SetActive(true);
-        yield return new WaitUntil(() => moveNext);
+        if (!skipRequested) {
+            moveNextButton.SetActive(true);
+            yield return new WaitUntil(() => moveNext);
+        }
 
         content.text = "";
         moveNextButton.SetActive(false);
         moveNext = false;
+        skipRequested = false;
 
         dialogueCanvas.enabled = false;
 
