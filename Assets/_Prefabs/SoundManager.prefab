@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SFXSource: {fileID: 423497599786158192}
-  MusicSource: {fileID: 1621866006216845441}
+  MusicSource: {fileID: 423497599786158192}
 --- !u!82 &423497599786158192
 AudioSource:
   m_ObjectHideFlags: 0

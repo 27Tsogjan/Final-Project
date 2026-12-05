@@ -9,6 +9,8 @@ using UnityEngine;
 public class Room : MonoBehaviour
 {
     [Header("Entry points (where the hero appears)")]
+    [Header("Checkpoint")]
+    public bool isCheckpoint;
     public Transform entryPoint;   // fallback if a side is left empty
     public Transform entryLeft;
     public Transform entryRight;

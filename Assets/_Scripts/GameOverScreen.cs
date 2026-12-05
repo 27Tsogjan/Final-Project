@@ -16,8 +16,9 @@ public class GameOverScreen : MonoBehaviour
         }
     }
 
-    public void LoadRestart() {
-        SceneManager.LoadScene(2);
+    public void LoadRestart()
+    {
+        SceneManager.LoadScene(Checkpoint.HasCheckpoint ? 5 : 2);
     }
 
     public void Restart() {

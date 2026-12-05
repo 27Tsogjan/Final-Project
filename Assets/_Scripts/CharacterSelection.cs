@@ -11,6 +11,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using TMPro;
 
 public class CharacterSelection : MonoBehaviour
 {
@@ -19,21 +20,30 @@ public class CharacterSelection : MonoBehaviour
     public AudioClip characterSelectionMusic;
     public AudioClip buttonClickSFX;
 
+    [Header("Character Info (same order as Characters)")]
+    public TMP_Text nameText;
+    public TMP_Text descriptionText;
+    public string[] characterNames;
+    [TextArea(3, 8)] public string[] characterDescriptions;
+
     public void Start() {
         if (SoundManager.Instance != null && characterSelectionMusic != null) {
             SoundManager.Instance.PlayMusic(characterSelectionMusic);
         }
+
+        ShowInfo();
     }
 
     public void NextCharacter() {
-        SoundManager.Instance.Play(buttonClickSFX);
+        PlayClick();
         characters[selectedCharacter].SetActive(false);
         selectedCharacter = (selectedCharacter + 1) % characters.Length;
         characters[selectedCharacter].SetActive(true);
+        ShowInfo();
     }
 
     public void PreviousCharacter() {
-        SoundManager.Instance.Play(buttonClickSFX);
+        PlayClick();
         characters[selectedCharacter].SetActive(false);
         selectedCharacter--;
 
@@ -42,11 +52,28 @@ public class CharacterSelection : MonoBehaviour
         }
 
         characters[selectedCharacter].SetActive(true);
+        ShowInfo();
     }
 
     public void StartGame() {
-        SoundManager.Instance.Play(buttonClickSFX);
+        PlayClick();
         PlayerPrefs.SetInt("selectedCharacter", selectedCharacter);
         SceneManager.LoadScene(2);
+    }
+
+    private void ShowInfo() {
+        if (nameText != null && characterNames != null && selectedCharacter < characterNames.Length) {
+            nameText.text = characterNames[selectedCharacter];
+        }
+
+        if (descriptionText != null && characterDescriptions != null && selectedCharacter < characterDescriptions.Length) {
+            descriptionText.text = characterDescriptions[selectedCharacter];
+        }
+    }
+
+    private void PlayClick() {
+        if (SoundManager.Instance != null && buttonClickSFX != null) {
+            SoundManager.Instance.Play(buttonClickSFX);
+        }
     }
 }

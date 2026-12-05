@@ -434,7 +434,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 14
+  m_RootOrder: 15
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &323057289
 MonoBehaviour:
@@ -467,6 +467,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pauseMenu: {fileID: 757613403}
   buttonClickSFX: {fileID: 8300000, guid: cd7b383f7b2a33e4ab9998acf6a28acf, type: 3}
+  inventoryToggle: {fileID: 0}
 --- !u!114 &390296102 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1489495544089927377, guid: c04e22db6fd34478c87d547c3ebbebaa, type: 3}
@@ -1012,6 +1013,7 @@ MonoBehaviour:
   midbossRoom: {fileID: 5935126877910854402, guid: 761484c496659894880d2346b3191009, type: 3}
   gateRoom: {fileID: 5935126877910854402, guid: d160e99d75288e949af9a6f1c761677d, type: 3}
   finalBossRoom: {fileID: 5935126877910854402, guid: 63f5776b0f854484aaf2039b0feb68c5, type: 3}
+  rewardNotification: {fileID: 0}
   minRooms: 6
   maxRooms: 8
   minRoomsAfter: 2
@@ -1068,7 +1070,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8847614986975218207, guid: 60b9af32fd06cf649a3debc196c88d42, type: 3}
       propertyPath: m_RootOrder
-      value: 13
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 8847614986975218207, guid: 60b9af32fd06cf649a3debc196c88d42, type: 3}
       propertyPath: m_AnchorMax.x

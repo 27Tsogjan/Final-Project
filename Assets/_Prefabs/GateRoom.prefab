@@ -247,6 +247,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6f93ca5d1c01a441aac8348b9d6e7f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isCheckpoint: 1
   entryPoint: {fileID: 0}
   entryLeft: {fileID: 6406304082949104927}
   entryRight: {fileID: 6406304082949104927}
@@ -263,6 +264,16 @@ MonoBehaviour:
   minDistanceFromEntries: 3
   minDistanceBetweenSpawns: 1.5
   obstacleCheckSize: 0.6
+  minGoldReward: 10
+  maxGoldReward: 25
+  disableClearNotification: 0
+  clearNotificationMessage: You cleared the room!
+  midbossNotificationMessage: You defeated the Midboss! You got the Demon Lord Room
+    Key.
+  itemRewardChance: 100
+  possibleRewardItems: []
+  minItemQuantity: 1
+  maxItemQuantity: 1
 --- !u!1 &5935126877949541127
 GameObject:
   m_ObjectHideFlags: 0

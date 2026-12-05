@@ -15,6 +15,7 @@ public class ForestScreenEdge : MonoBehaviour
     private int current = 0;
 
     private void Start() {
+        Checkpoint.Clear();
         ShowSection(0);
     }
 

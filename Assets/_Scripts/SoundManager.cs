@@ -21,6 +21,7 @@ public class SoundManager : MonoBehaviour {
     public static SoundManager Instance;
 
     private void Awake() {
+
         if (Instance == null) {
             Instance = this;
         }
@@ -30,8 +31,15 @@ public class SoundManager : MonoBehaviour {
             return;
         }
 
+        if (MusicSource != null) {
+            MusicSource.loop = true;
+        }
+
         // Prevents sound source from auto-destroying when scene is reloaded
         DontDestroyOnLoad(gameObject);
+
+        // Apply the saved volume
+        AudioListener.volume = PlayerPrefs.GetFloat("masterVolume", 1f);
     }
 
     // Play a single clip through the SFX source.

@@ -620,7 +620,7 @@ Transform:
   - {fileID: 1602701671}
   - {fileID: 2002859822}
   m_Father: {fileID: 0}
-  m_RootOrder: 7
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &32667154
 PrefabInstance:
@@ -4525,7 +4525,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &359521791
 PrefabInstance:
@@ -5541,7 +5541,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &444827646
 PrefabInstance:
@@ -8466,21 +8466,9 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 423497599786158192, guid: 69c4e34745dd0ea49b83db357b66339d, type: 3}
-      propertyPath: m_audioClip
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1621866006216845441, guid: 69c4e34745dd0ea49b83db357b66339d, type: 3}
-      propertyPath: m_audioClip
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1621866006216845441, guid: 69c4e34745dd0ea49b83db357b66339d, type: 3}
-      propertyPath: m_PlayOnAwake
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2178288254814173089, guid: 69c4e34745dd0ea49b83db357b66339d, type: 3}
       propertyPath: m_RootOrder
-      value: 2
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2178288254814173089, guid: 69c4e34745dd0ea49b83db357b66339d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8534,7 +8522,7 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: 69c4e34745dd0ea49b83db357b66339d, type: 3}
 --- !u!82 &616208649 stripped
 AudioSource:
-  m_CorrespondingSourceObject: {fileID: 423497599786158192, guid: 69c4e34745dd0ea49b83db357b66339d, type: 3}
+  m_CorrespondingSourceObject: {fileID: 1621866006216845441, guid: 69c4e34745dd0ea49b83db357b66339d, type: 3}
   m_PrefabInstance: {fileID: 616208648}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &621207383
@@ -15291,7 +15279,7 @@ Transform:
   - {fileID: 2027252173}
   - {fileID: 1496772163}
   m_Father: {fileID: 0}
-  m_RootOrder: 6
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1158901134
 PrefabInstance:
@@ -19494,7 +19482,7 @@ Transform:
   - {fileID: 1893152908}
   - {fileID: 1285256922}
   m_Father: {fileID: 0}
-  m_RootOrder: 9
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1464646781 stripped
 Transform:
@@ -19607,7 +19595,7 @@ RectTransform:
   m_Children:
   - {fileID: 1240523804}
   m_Father: {fileID: 0}
-  m_RootOrder: 10
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -21650,7 +21638,7 @@ Transform:
   - {fileID: 731224420}
   - {fileID: 313886563}
   m_Father: {fileID: 0}
-  m_RootOrder: 8
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1654871802
 PrefabInstance:
@@ -22218,7 +22206,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1719005613
 PrefabInstance:
@@ -22646,7 +22634,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 11
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1736464260 stripped
 Transform:

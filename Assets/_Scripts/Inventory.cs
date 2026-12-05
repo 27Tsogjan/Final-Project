@@ -159,6 +159,48 @@ public class Inventory : MonoBehaviour
 
         return false;
     }
+    public void SaveToCheckpoint() {
+        Checkpoint.itemList.Clear();
+        Checkpoint.itemAmounts.Clear();
+        Checkpoint.equipped.Clear();
+
+        foreach (InventoryItem stack in inventoryItems) {
+            Checkpoint.itemList.Add(stack.myItem);
+            Checkpoint.itemAmounts.Add(stack.quantity);
+        }
+
+        foreach (Item item in equippedItems.Values) {
+            if (item != null) {
+                Checkpoint.equipped.Add(item);
+            }
+        }
+
+        Checkpoint.gold = gold;
+    }
+
+    public void LoadFromCheckpoint() {
+        gold = Checkpoint.gold;
+
+        for (int i = 0; i < Checkpoint.itemList.Count; i++) {
+            AddItem(Checkpoint.itemList[i], Checkpoint.itemAmounts[i]);
+        }
+
+        // Put equipped gear back on
+        foreach (Item item in Checkpoint.equipped) {
+            if (!AddItem(item)) {
+                continue;
+            }
+
+            foreach (InventoryItem stack in inventoryItems) {
+                if (stack.myItem == item) {
+                    EquipItem(stack);
+                    break;
+                }
+            }
+        }
+
+        RefreshMenu();
+    }
 
     public bool CanAddItem(Item item) {
         if (item == null || !IsUsableByCurrentCharacter(item)) {
