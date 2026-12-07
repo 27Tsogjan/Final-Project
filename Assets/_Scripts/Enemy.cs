@@ -26,6 +26,10 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     [SerializeField]
     protected int g;
 
+    [Header("Spawn Delay")]
+    [SerializeField] protected float attackStartDelay = 1.5f;
+    private float spawnTime;
+
     [System.Serializable]
     protected class MonsterDrop {
         public Item item;
@@ -63,6 +67,7 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     protected Transform player;
 
     protected void Start() {
+        spawnTime = Time.time;
         Init();
         Debug.Log(gameObject.name + " | Health: " + health + " | Health Bar assigned: " + (healthBar != null));
 
@@ -89,6 +94,12 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     }
 
     protected virtual void Update() {
+        // Grace period after spawning: enemy ignores the player
+        if (Time.time < spawnTime + attackStartDelay) {
+            player = null;
+            return;
+        }
+
         // Find player spawned at runtime
         if (player == null) {
             GameObject p = GameObject.FindWithTag("Player");
