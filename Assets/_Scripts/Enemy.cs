@@ -45,6 +45,11 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     [Header("Enemy Health Bar")]
     [SerializeField] protected Slider healthBar;
 
+    [Header("Facing")]
+    [SerializeField] protected bool facePlayer = false;
+    [SerializeField] protected float faceRange = 5f;          // match the enemy's shooting range
+    [SerializeField] protected bool spriteFacesRight = true;  // untick if the art faces left
+
     [Header("Wandering")]
     [SerializeField] protected bool wander = false;
     [SerializeField] protected float wanderRadius = 2f;      // how far from its spawn spot it roams
@@ -138,6 +143,8 @@ public abstract class Enemy : MonoBehaviour, IDamageable
             return;
         }
 
+        FacePlayerIfInRange();
+
         if (wander) {
             Wander();
             return;
@@ -186,7 +193,27 @@ public abstract class Enemy : MonoBehaviour, IDamageable
             anim.SetBool("InCombat", false);
         }
     }
-    
+
+    protected void FacePlayerIfInRange() {
+        if (!facePlayer || rend == null || player == null) {
+            return;
+        }
+
+        if (Vector2.Distance(player.position, transform.position) > faceRange) {
+            return;
+        }
+
+        float dx = player.position.x - transform.position.x;
+
+        // Ignore tiny differences so it doesn't flicker when you're directly above or below
+        if (Mathf.Abs(dx) < 0.05f) {
+            return;
+        }
+
+        bool playerIsLeft = dx < 0f;
+        rend.flipX = spriteFacesRight ? playerIsLeft : !playerIsLeft;
+    }
+
     protected virtual void Wander() {
         // Player is close: stand still and let the attack code take over
         if (Vector2.Distance(player.position, transform.position) <= stopDistance) {

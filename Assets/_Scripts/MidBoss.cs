@@ -27,6 +27,9 @@ public class MidBoss : NPCInteraction
     }
     
     public void DefeatMidBoss() {
+        if (objectiveTracker == null && GameManager.Instance != null) {
+            objectiveTracker = GameManager.Instance.objectiveTracker;
+        }
         if (isDefeated) {
             return;
         }
@@ -55,6 +58,10 @@ public class MidBoss : NPCInteraction
     }
 
     public void TryAwardBossKey() {
+        if (objectiveTracker == null && GameManager.Instance != null) {
+            objectiveTracker = GameManager.Instance.objectiveTracker;
+        }
+        
         if (!isDefeated || keyAwarded || bossKey == null || Inventory.Singleton == null) {
             return;
         }

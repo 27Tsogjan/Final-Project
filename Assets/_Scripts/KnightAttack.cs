@@ -40,6 +40,12 @@ public class KnightAttack : MonoBehaviour
         spawnPosition.z = transform.position.z;
 
         GameObject hitbox = Instantiate(hitboxPrefab, spawnPosition, Quaternion.identity);
+        AttackEffect fx = GetComponent<AttackEffect>();
+
+        if (fx != null) {
+            fx.Play(0, direction);
+        }
+        
         int damage = 1;
 
         if (Inventory.Singleton != null) {

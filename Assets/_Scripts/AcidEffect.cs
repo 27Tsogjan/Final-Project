@@ -42,13 +42,23 @@ public class AcidEffect : MonoBehaviour {
         if (other.gameObject == owner || other.transform.root.gameObject == owner) {
             return;
         }
+
+        // Ignore trigger zones (doors, chests, hitboxes)
+        if (other.isTrigger) {
+            return;
+        }
+
         IDamageable target = other.GetComponentInParent<IDamageable>();
+
+        // Fly past other enemies
+        if (target is Enemy) {
+            return;
+        }
 
         if (target != null) {
             target.Damage(damage);
         }
 
-        target.Damage(damage);
         Destroy(gameObject);
     }
 }

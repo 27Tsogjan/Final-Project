@@ -173,6 +173,7 @@ MonoBehaviour:
   health: 15
   speed: 0
   g: 50
+  attackStartDelay: 1.5
   monsterDrops:
   - item: {fileID: 11400000, guid: 0a0cbcb2b0235457dbc13a9088923610, type: 2}
     quantity: 1
@@ -190,6 +191,13 @@ MonoBehaviour:
     quantity: 1
     dropChance: 20
   healthBar: {fileID: 4226176684129106659}
+  facePlayer: 0
+  faceRange: 5
+  spriteFacesRight: 1
+  wander: 1
+  wanderRadius: 2
+  stopDistance: 4
+  pauseRange: {x: 1, y: 3}
   pointA: {fileID: 0}
   pointB: {fileID: 0}
   player: {fileID: 0}
@@ -197,7 +205,7 @@ MonoBehaviour:
   attackRange: 2
   attackCooldown: 2
   projectileSpeed: 3
-  _acidBlob: {fileID: 0}
+  _acidBlob: {fileID: 5577953823420608047, guid: 5e3f6947abdbae847989d6d5cf907c13, type: 3}
   slamDamage: 3
   slamRange: 1.25
   slamRadius: 1.5

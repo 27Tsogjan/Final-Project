@@ -23,6 +23,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [SerializeField] private Slider healthBar;
     [SerializeField] private int maxHealth = 10;
 
+    private Animator anim;
+    private bool hasHitParam;
     private int baseMaxHealth;
     private float canTakeDamage;
     private Coroutine regenRoutine;
@@ -31,6 +33,16 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     // Health bar
     private void Start() {
+        anim = GetComponentInChildren<Animator>();
+
+        if (anim != null) {
+            foreach (AnimatorControllerParameter p in anim.parameters) {
+                if (p.name == "Hit") {
+                    hasHitParam = true;
+                }
+            }
+        }
+
         if (healthBar == null) {
             GameObject barObject = GameObject.Find("PlayerHealthBar");
             if (barObject != null) {
@@ -89,6 +101,10 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         canTakeDamage = Time.time + damageCooldown;
         Health = Mathf.Max(0, Health - finalDamage);
+
+        if (hasHitParam && Health > 0) {
+            anim.SetTrigger("Hit");
+        }
 
         UpdateHealthBar();
 
