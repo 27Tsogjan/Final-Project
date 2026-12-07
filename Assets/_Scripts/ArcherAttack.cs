@@ -33,11 +33,6 @@ public class ArcherAttack : MonoBehaviour
 
         nextAttackTime = Time.time + attackCooldown;
         GameObject projectile = Instantiate(projectilePrefab, firePoint.position, Quaternion.identity);
-        AttackEffect fx = GetComponent<AttackEffect>();
-
-        if (fx != null) {
-            fx.Play(0, playerMovement.FacingDirection);
-        }
 
         Projectile projectileScript = projectile.GetComponent<Projectile>();
         if (projectileScript != null) {

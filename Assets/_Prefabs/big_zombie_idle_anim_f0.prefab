@@ -171,7 +171,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 15
-  speed: 0
+  speed: 2
   g: 50
   attackStartDelay: 1.5
   monsterDrops:
