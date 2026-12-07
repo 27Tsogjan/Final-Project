@@ -48,6 +48,7 @@ GameObject:
   - component: {fileID: 4058702375957128764}
   - component: {fileID: 4058702375957128765}
   - component: {fileID: 4058702375957128766}
+  - component: {fileID: 2217164703925718039}
   - component: {fileID: 4058702375957128767}
   - component: {fileID: 5483718971202532626}
   - component: {fileID: 5463239679306167087}
@@ -238,6 +239,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 5
+--- !u!114 &2217164703925718039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4058702375957128760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d5d16ec99a1dcd44846c7e3bdc94ebf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  walkThreshold: 0.1
+  spriteFacesRight: 1
 --- !u!114 &4058702375957128767
 MonoBehaviour:
   m_ObjectHideFlags: 0

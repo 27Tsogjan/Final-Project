@@ -154,6 +154,7 @@ MonoBehaviour:
   health: 5
   speed: 0
   g: 10
+  attackStartDelay: 1.5
   monsterDrops:
   - item: {fileID: 11400000, guid: 5796b52c03bc841609acde4e686162be, type: 2}
     quantity: 1
@@ -168,6 +169,10 @@ MonoBehaviour:
     quantity: 1
     dropChance: 8
   healthBar: {fileID: 1951416766235164108}
+  wander: 1
+  wanderRadius: 2
+  stopDistance: 4
+  pauseRange: {x: 1, y: 3}
   pointA: {fileID: 0}
   pointB: {fileID: 0}
   player: {fileID: 0}

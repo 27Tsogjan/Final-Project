@@ -45,6 +45,17 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     [Header("Enemy Health Bar")]
     [SerializeField] protected Slider healthBar;
 
+    [Header("Wandering")]
+    [SerializeField] protected bool wander = false;
+    [SerializeField] protected float wanderRadius = 2f;      // how far from its spawn spot it roams
+    [SerializeField] protected float stopDistance = 4f;      // freezes when the player is this close
+    [SerializeField] protected Vector2 pauseRange = new Vector2(1f, 3f);   // idle time between moves
+
+    private Vector3 homePos;
+    private Vector3 wanderTarget;
+    private bool hasWanderTarget;
+    private float wanderWaitUntil;
+    private bool hasWalkParam;
     protected int maxHealth;
 
     // Patrol waypoint variables
@@ -68,6 +79,7 @@ public abstract class Enemy : MonoBehaviour, IDamageable
 
     protected void Start() {
         spawnTime = Time.time;
+        homePos = transform.position;
         Init();
         Debug.Log(gameObject.name + " | Health: " + health + " | Health Bar assigned: " + (healthBar != null));
 
@@ -90,6 +102,14 @@ public abstract class Enemy : MonoBehaviour, IDamageable
         rend = GetComponentInChildren<SpriteRenderer>();
         if (rend == null) {
             Debug.LogError(transform.name + " Sprite Renderer is NULL");
+        }
+
+        if (anim != null) {
+            foreach (AnimatorControllerParameter p in anim.parameters) {
+                if (p.name == "IsWalking") {
+                    hasWalkParam = true;
+                }
+            }
         }
     }
 
@@ -115,6 +135,11 @@ public abstract class Enemy : MonoBehaviour, IDamageable
         }
 
         if (anim == null) {
+            return;
+        }
+
+        if (wander) {
+            Wander();
             return;
         }
 
@@ -159,6 +184,70 @@ public abstract class Enemy : MonoBehaviour, IDamageable
         if (Vector2.Distance(player.position, transform.position) > 2f) {
             isHit = false;
             anim.SetBool("InCombat", false);
+        }
+    }
+    
+    protected virtual void Wander() {
+        // Player is close: stand still and let the attack code take over
+        if (Vector2.Distance(player.position, transform.position) <= stopDistance) {
+            hasWanderTarget = false;
+            SetWalking(false);
+            return;
+        }
+
+        if (Time.time < wanderWaitUntil) {
+            SetWalking(false);
+            return;
+        }
+
+        if (!hasWanderTarget) {
+            if (!PickWanderTarget()) {
+                wanderWaitUntil = Time.time + 0.5f;
+                return;
+            }
+        }
+
+        Vector3 dir = wanderTarget - transform.position;
+
+        if (rend != null && Mathf.Abs(dir.x) > 0.01f) {
+            rend.flipX = dir.x < 0f;
+        }
+
+        transform.position = Vector3.MoveTowards(transform.position, wanderTarget, speed * Time.deltaTime);
+        SetWalking(true);
+
+        if (Vector3.Distance(transform.position, wanderTarget) < 0.05f) {
+            hasWanderTarget = false;
+            wanderWaitUntil = Time.time + Random.Range(pauseRange.x, pauseRange.y);
+            SetWalking(false);
+        }
+    }
+
+    private bool PickWanderTarget() {
+        for (int i = 0; i < 8; i++) {
+            Vector2 offset = Random.insideUnitCircle * wanderRadius;
+            Vector3 target = homePos + new Vector3(offset.x, offset.y, 0f);
+
+            if (Vector3.Distance(target, transform.position) < 0.5f) {
+                continue;
+            }
+
+            // Skip targets behind walls or obstacles
+            if (Physics.Linecast(transform.position, target, ~0, QueryTriggerInteraction.Ignore)) {
+                continue;
+            }
+
+            wanderTarget = target;
+            hasWanderTarget = true;
+            return true;
+        }
+
+        return false;
+    }
+
+    protected void SetWalking(bool walking) {
+        if (hasWalkParam && anim != null) {
+            anim.SetBool("IsWalking", walking);
         }
     }
 
