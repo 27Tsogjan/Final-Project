@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -1469842308232809266}
   - component: {fileID: 5723308584403705966}
   - component: {fileID: 2364598133627620731}
+  - component: {fileID: 4933185434066101645}
   m_Layer: 0
   m_Name: goblin_idle_anim_f0
   m_TagString: Untagged
@@ -193,6 +194,24 @@ MonoBehaviour:
   meleeCooldown: 1.5
   audioSource: {fileID: 0}
   meleeSound: {fileID: 0}
+--- !u!114 &4933185434066101645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5691033394162834312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b4a00cce7e63d2469b13ce3b3046f5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effects:
+  - {fileID: 5719705865855501834, guid: d2487fcb6d6184a49b95cd224c27d91a, type: 3}
+  lifetime: 0.5
+  distance: 0.7
+  aimAtPlayer: 1
+  rotationOffset: 0
 --- !u!1001 &5036910405827148627
 PrefabInstance:
   m_ObjectHideFlags: 0

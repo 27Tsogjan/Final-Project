@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4848626879479931185}
   - component: {fileID: 2474487496627034635}
   - component: {fileID: 6939745778694346131}
+  - component: {fileID: 7189780447581573883}
   m_Layer: 0
   m_Name: big_zombie_idle_anim_f0
   m_TagString: Untagged
@@ -218,6 +219,23 @@ MonoBehaviour:
   meleeSound: {fileID: 0}
   groundSlamSound: {fileID: 0}
   midBoss: {fileID: 2474487496627034635}
+--- !u!114 &7189780447581573883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2710202199312586976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b4a00cce7e63d2469b13ce3b3046f5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effects: []
+  lifetime: 0.5
+  distance: 0.7
+  aimAtPlayer: 1
+  rotationOffset: 0
 --- !u!1001 &8302423049393827337
 PrefabInstance:
   m_ObjectHideFlags: 0

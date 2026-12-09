@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4221780799396236716}
   - component: {fileID: 7572531572167927884}
   - component: {fileID: -2632911680652779990}
+  - component: {fileID: 2258310570800025673}
   m_Layer: 0
   m_Name: imp_idle_anim_f0
   m_TagString: Untagged
@@ -166,6 +167,9 @@ MonoBehaviour:
     quantity: 1
     dropChance: 15
   healthBar: {fileID: 8731543346742659196}
+  facePlayer: 0
+  faceRange: 5
+  spriteFacesRight: 1
   wander: 1
   wanderRadius: 3
   stopDistance: 2
@@ -178,6 +182,24 @@ MonoBehaviour:
   meleeCooldown: 1.5
   audioSource: {fileID: 0}
   meleeSound: {fileID: 0}
+--- !u!114 &2258310570800025673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3435881875275957227}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b4a00cce7e63d2469b13ce3b3046f5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effects:
+  - {fileID: 1194749199662809012, guid: 9ea66e94a35e0bc4bbb1f083d266c20a, type: 3}
+  lifetime: 0.5
+  distance: 0.7
+  aimAtPlayer: 1
+  rotationOffset: 0
 --- !u!1001 &3509123119017778326
 PrefabInstance:
   m_ObjectHideFlags: 0
