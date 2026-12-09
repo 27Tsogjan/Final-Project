@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7194485126536538219}
   - component: {fileID: 260998807219475307}
   - component: {fileID: 6660491857785915889}
+  - component: {fileID: 4267668379347519770}
   m_Layer: 0
   m_Name: ogre_idle_anim_f0
   m_TagString: Untagged
@@ -169,6 +170,9 @@ MonoBehaviour:
     quantity: 1
     dropChance: 8
   healthBar: {fileID: 5038973965312491868}
+  facePlayer: 1
+  faceRange: 5
+  spriteFacesRight: 1
   wander: 1
   wanderRadius: 3
   stopDistance: 2
@@ -181,11 +185,38 @@ MonoBehaviour:
   biteRadius: 1.5
   biteCooldown: 5
   meleeDamage: 2
-  meleeRange: 0.8
+  meleeRange: 1
   meleeCooldown: 1.5
   audioSource: {fileID: 0}
   meleeSound: {fileID: 0}
   biteSound: {fileID: 0}
+--- !u!114 &4267668379347519770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6937765641171951964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b4a00cce7e63d2469b13ce3b3046f5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effects:
+  - label: 
+    prefab: {fileID: 1194749199662809012, guid: 9ea66e94a35e0bc4bbb1f083d266c20a, type: 3}
+    aim: 0
+    distance: 1.25
+    rotationOffset: 0
+    scale: 2
+    lifetime: 1
+  - label: 
+    prefab: {fileID: 5819514813763327610, guid: bc8216f899e12e74fb32815bf49a083b, type: 3}
+    aim: 0
+    distance: 0.8
+    rotationOffset: 0
+    scale: 1
+    lifetime: 1
 --- !u!1001 &896300525581718966
 PrefabInstance:
   m_ObjectHideFlags: 0

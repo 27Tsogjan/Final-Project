@@ -288,6 +288,7 @@ public abstract class Enemy : MonoBehaviour, IDamageable
         }
 
         canTakeDamage = Time.time + damageCooldown;
+        HitEffect.Play(gameObject);
 
         if (anim != null) {
             anim.SetTrigger("Hit");

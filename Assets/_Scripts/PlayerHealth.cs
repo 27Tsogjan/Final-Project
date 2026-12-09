@@ -101,6 +101,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         canTakeDamage = Time.time + damageCooldown;
         Health = Mathf.Max(0, Health - finalDamage);
+        HitEffect.Play(gameObject);
 
         if (hasHitParam && Health > 0) {
             anim.SetTrigger("Hit");

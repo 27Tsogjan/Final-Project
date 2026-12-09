@@ -52,13 +52,14 @@ GameObject:
   - component: {fileID: 4058702375957128767}
   - component: {fileID: 5483718971202532626}
   - component: {fileID: 5463239679306167087}
+  - component: {fileID: 596498703137941787}
   m_Layer: 0
   m_Name: Knight_idle
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &4058702375957128710
 Transform:
   m_ObjectHideFlags: 0
@@ -178,8 +179,8 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 0.6, y: 0.25, z: 1}
-  m_Center: {x: 0, y: -0.8, z: 0}
+  m_Size: {x: 0.6, y: 0.5, z: 1}
+  m_Center: {x: 0, y: -0.6, z: 0}
 --- !u!114 &4058702375957128707
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -298,6 +299,26 @@ MonoBehaviour:
   chestEquipmentPoint: {fileID: 6272267211755658826}
   shieldEquipmentPoint: {fileID: 4465183191028642353}
   weaponEquipmentPoint: {fileID: 7380580722684652774}
+--- !u!114 &596498703137941787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4058702375957128760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b4a00cce7e63d2469b13ce3b3046f5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effects:
+  - label: 
+    prefab: {fileID: 3016895602402413774, guid: 87d5fab909a0e1843afb71dc1ce8cf80, type: 3}
+    aim: 1
+    distance: 1
+    rotationOffset: 0
+    scale: 1.5
+    lifetime: 3
 --- !u!1 &5876475863340059818
 GameObject:
   m_ObjectHideFlags: 0

@@ -39,7 +39,7 @@ AnimatorStateMachine:
     m_Position: {x: 70, y: 290, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 6522035745488035037}
-    m_Position: {x: 540, y: 300, z: 0}
+    m_Position: {x: 550, y: 310, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 3210664467798784483}
     m_Position: {x: 458.18042, y: -43.058044, z: 0}
@@ -202,7 +202,7 @@ AnimatorState:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Idle_anim
+  m_Name: Knight_idle
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions:

@@ -178,6 +178,9 @@ MonoBehaviour:
     quantity: 1
     dropChance: 8
   healthBar: {fileID: 3145486994623347910}
+  facePlayer: 1
+  faceRange: 5
+  spriteFacesRight: 1
   wander: 1
   wanderRadius: 2
   stopDistance: 4

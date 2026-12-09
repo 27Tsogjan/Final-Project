@@ -41,6 +41,16 @@ public class KnightAttack : MonoBehaviour
 
         GameObject hitbox = Instantiate(hitboxPrefab, spawnPosition, Quaternion.identity);
         
+        EnemyAttackEffect fx = GetComponent<EnemyAttackEffect>();
+
+        if (fx == null) {
+            fx = GetComponentInChildren<EnemyAttackEffect>();
+        }
+
+        if (fx != null) {
+            fx.SpawnEffect(0);
+        }
+
         int damage = 1;
 
         if (Inventory.Singleton != null) {
