@@ -192,9 +192,9 @@ MonoBehaviour:
   _grenade: {fileID: 4356927579339891448, guid: e4662be7f30e332499903b6da8f7a559, type: 3}
   grenadeRange: 5
   grenadeCooldown: 6
-  iceRange: 6
+  iceRange: 8
   iceCooldown: 8
-  iceProjectilePrefab: {fileID: 4918495303741604309, guid: 93b734ec2123e5a4ea23d7e6c4391825, type: 3}
+  iceProjectilePrefab: {fileID: 4918495303741604309, guid: 5d5f340c58a74d546a9b576cf72dc9bc, type: 3}
   iceFirePoint: {fileID: 513502081645738611}
   audioSource: {fileID: 0}
   acidSound: {fileID: 0}
@@ -234,14 +234,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   effects:
-  - label: 
-    prefab: {fileID: 5577953823420608047, guid: 5e3f6947abdbae847989d6d5cf907c13, type: 3}
-    aim: 0
-    yOffset: 0
-    distance: 2
-    rotationOffset: 0
-    scale: 2
-    lifetime: 1
   - label: 
     prefab: {fileID: 5819514813763327610, guid: bc8216f899e12e74fb32815bf49a083b, type: 3}
     aim: 0

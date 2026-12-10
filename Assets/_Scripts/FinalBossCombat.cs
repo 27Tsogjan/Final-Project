@@ -334,6 +334,7 @@ public class FinalBossCombat : Enemy {
     }
 
     public void FireIce() {
+        Debug.Log("FireIce called. Prefab: " + (iceProjectilePrefab != null) + ", FirePoint: " + (iceFirePoint != null));
         if (player == null || iceProjectilePrefab == null || iceFirePoint == null) {
             return;
         }
@@ -345,7 +346,8 @@ public class FinalBossCombat : Enemy {
         );
 
         IceProjectile ice = projectile.GetComponent<IceProjectile>();
-
+        Debug.Log("Spawned " + projectile.name + " at " + projectile.transform.position + ", IceProjectile script found: " + (ice != null));
+        
         if (ice != null) {
             Vector3 direction = player.position - iceFirePoint.position;
             ice.Launch(direction, gameObject);

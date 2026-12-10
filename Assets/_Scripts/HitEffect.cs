@@ -5,21 +5,32 @@ using UnityEngine;
 public class HitEffect : MonoBehaviour
 {
     public Color flashColor = new Color(1f, 0.25f, 0.25f, 1f);
+    public Color frozenTint = new Color(0.45f, 0.75f, 1f, 1f);
     public float duration = 0.15f;
 
-    private SpriteRenderer[] renderers;
-    private Color[] originals;
+    private Dictionary<SpriteRenderer, Color> originals = new Dictionary<SpriteRenderer, Color>();
+    private bool flashing;
+    private bool frozen;
     private Coroutine running;
 
-    // Call this from anywhere. It adds the component if the object doesn't have one yet.
-    public static void Play(GameObject target) {
+    private static HitEffect Get(GameObject target) {
         HitEffect effect = target.GetComponent<HitEffect>();
 
         if (effect == null) {
             effect = target.AddComponent<HitEffect>();
         }
 
-        effect.Flash();
+        return effect;
+    }
+
+    // Red flash when hit
+    public static void Play(GameObject target) {
+        Get(target).Flash();
+    }
+
+    // Blue tint while frozen
+    public static void SetFrozen(GameObject target, bool on) {
+        Get(target).ApplyFrozen(on);
     }
 
     public void Flash() {
@@ -27,38 +38,72 @@ public class HitEffect : MonoBehaviour
             return;
         }
 
-        // Hit again mid-flash: put the real colors back first
+        Capture();
+        flashing = true;
+        Apply();
+
         if (running != null) {
             StopCoroutine(running);
-            Restore();
-        }
-
-        renderers = GetComponentsInChildren<SpriteRenderer>();
-        originals = new Color[renderers.Length];
-
-        for (int i = 0; i < renderers.Length; i++) {
-            originals[i] = renderers[i].color;
-            renderers[i].color = flashColor;
         }
 
         running = StartCoroutine(Revert());
     }
 
+    public void ApplyFrozen(bool on) {
+        Capture();
+        frozen = on;
+        Apply();
+    }
+
     private IEnumerator Revert() {
         yield return new WaitForSeconds(duration);
-        Restore();
+        flashing = false;
+        Apply();
         running = null;
     }
 
-    private void Restore() {
-        if (renderers == null) {
-            return;
+    private void OnDisable() {
+        flashing = false;
+        running = null;
+    }
+
+    // Remembers each sprite's natural color (also picks up newly equipped gear)
+    private void Capture() {
+        List<SpriteRenderer> dead = new List<SpriteRenderer>();
+
+        foreach (SpriteRenderer key in originals.Keys) {
+            if (key == null) {
+                dead.Add(key);
+            }
         }
 
-        for (int i = 0; i < renderers.Length; i++) {
-            if (renderers[i] != null) {
-                renderers[i].color = originals[i];
+        foreach (SpriteRenderer key in dead) {
+            originals.Remove(key);
+        }
+
+        foreach (SpriteRenderer r in GetComponentsInChildren<SpriteRenderer>()) {
+            if (!originals.ContainsKey(r)) {
+                originals[r] = r.color;
             }
+        }
+    }
+
+    private void Apply() {
+        foreach (KeyValuePair<SpriteRenderer, Color> pair in originals) {
+            if (pair.Key == null) {
+                continue;
+            }
+
+            Color c = pair.Value;
+
+            if (flashing) {
+                c = flashColor;
+            }
+            else if (frozen) {
+                c = new Color(c.r * frozenTint.r, c.g * frozenTint.g, c.b * frozenTint.b, c.a);
+            }
+
+            pair.Key.color = c;
         }
     }
 }
