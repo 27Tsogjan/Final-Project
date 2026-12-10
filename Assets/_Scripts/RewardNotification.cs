@@ -21,7 +21,7 @@ public class RewardNotification : MonoBehaviour
 
     public void ShowNotification(int goldEarned, string message) {
         previousTimeScale = Time.timeScale;
-        messageText.text = message + " You earned " + goldEarned + "G.";
+        messageText.text = message + "\n You earned " + goldEarned + "G.";
         promptPanel.SetActive(true);
         Time.timeScale = 0f;
     }
