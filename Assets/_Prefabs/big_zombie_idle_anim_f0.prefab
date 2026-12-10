@@ -237,14 +237,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   effects:
   - label: 
-    prefab: {fileID: 5577953823420608047, guid: 5e3f6947abdbae847989d6d5cf907c13, type: 3}
-    aim: 0
-    yOffset: 0
-    distance: 1
-    rotationOffset: 0
-    scale: 2
-    lifetime: 1
-  - label: 
     prefab: {fileID: 1194749199662809012, guid: 9ea66e94a35e0bc4bbb1f083d266c20a, type: 3}
     aim: 0
     yOffset: 0
