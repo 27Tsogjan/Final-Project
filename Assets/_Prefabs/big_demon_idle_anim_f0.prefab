@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5761933966099296175}
   - component: {fileID: -2306644745634746546}
   - component: {fileID: 819749312929395739}
+  - component: {fileID: 7275335544280331910}
   m_Layer: 0
   m_Name: big_demon_idle_anim_f0
   m_TagString: Untagged
@@ -35,6 +36,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8800533948130558783}
+  - {fileID: 513502081645738611}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -122,8 +124,8 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 1.5, y: 2, z: 0.2}
-  m_Center: {x: 0, y: -0.25, z: 0}
+  m_Size: {x: 1.5, y: 1.9, z: 0.2}
+  m_Center: {x: 0, y: -0.2, z: 0}
 --- !u!54 &5761933966099296175
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -153,9 +155,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 20
-  speed: 0
+  speed: 2
   g: 100
+  attackStartDelay: 1.5
+  monsterDrops: []
   healthBar: {fileID: 7708503649298778109}
+  facePlayer: 1
+  faceRange: 5
+  spriteFacesRight: 1
+  wander: 0
+  wanderRadius: 2
+  stopDistance: 4
+  pauseRange: {x: 1, y: 3}
   pointA: {fileID: 0}
   pointB: {fileID: 0}
   player: {fileID: 0}
@@ -163,24 +174,28 @@ MonoBehaviour:
   acidRange: 5
   acidCooldown: 2
   acidProjectileSpeed: 3
-  _acidBlob: {fileID: 0}
+  _acidBlob: {fileID: 5577953823420608047, guid: 5e3f6947abdbae847989d6d5cf907c13, type: 3}
   slamDamage: 3
-  slamRange: 1.25
-  slamRadius: 1.5
+  slamRange: 2
+  slamRadius: 3
   slamCooldown: 5
+  jumpHeight: 1.5
+  jumpUpTime: 0.05
+  jumpHangTime: 0.1
+  jumpDownTime: 0.05
   meleeDamage: 2
-  meleeRange: 0.8
+  meleeRange: 2.4
   meleeCooldown: 1.5
   biteDamage: 3
-  biteRange: 0.8
+  biteRange: 2.2
   biteCooldown: 4
   _grenade: {fileID: 4356927579339891448, guid: e4662be7f30e332499903b6da8f7a559, type: 3}
   grenadeRange: 5
   grenadeCooldown: 6
-  iceRange: 5
+  iceRange: 6
   iceCooldown: 8
-  iceProjectilePrefab: {fileID: 0}
-  iceFirePoint: {fileID: 0}
+  iceProjectilePrefab: {fileID: 4918495303741604309, guid: 93b734ec2123e5a4ea23d7e6c4391825, type: 3}
+  iceFirePoint: {fileID: 513502081645738611}
   audioSource: {fileID: 0}
   acidSound: {fileID: 0}
   meleeSound: {fileID: 0}
@@ -206,6 +221,113 @@ MonoBehaviour:
   npcManager: {fileID: 0}
   requiredKey: {fileID: 11400000, guid: 62e585debfc36224e87eeb580fcbdbbc, type: 2}
   objectiveTracker: {fileID: 0}
+--- !u!114 &7275335544280331910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4309441045581582622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b4a00cce7e63d2469b13ce3b3046f5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effects:
+  - label: 
+    prefab: {fileID: 5577953823420608047, guid: 5e3f6947abdbae847989d6d5cf907c13, type: 3}
+    aim: 0
+    yOffset: 0
+    distance: 2
+    rotationOffset: 0
+    scale: 2
+    lifetime: 1
+  - label: 
+    prefab: {fileID: 5819514813763327610, guid: bc8216f899e12e74fb32815bf49a083b, type: 3}
+    aim: 0
+    yOffset: 0
+    distance: 2
+    rotationOffset: 0
+    scale: 2
+    lifetime: 1
+  - label: 
+    prefab: {fileID: 3623298224930525884, guid: 8a147db7ccf45b846a97b485c389622e, type: 3}
+    aim: 2
+    yOffset: -0.3
+    distance: 0
+    rotationOffset: 0
+    scale: 3
+    lifetime: 1
+  - label: 
+    prefab: {fileID: 1194749199662809012, guid: 9ea66e94a35e0bc4bbb1f083d266c20a, type: 3}
+    aim: 0
+    yOffset: 0
+    distance: 2
+    rotationOffset: 0
+    scale: 3
+    lifetime: 1
+--- !u!1001 &730139951157235983
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 4309441045581582619}
+    m_Modifications:
+    - target: {fileID: 937216044578548604, guid: 91ac768bac9817b41b81ffdc9deb19c1, type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 937216044578548604, guid: 91ac768bac9817b41b81ffdc9deb19c1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 937216044578548604, guid: 91ac768bac9817b41b81ffdc9deb19c1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 937216044578548604, guid: 91ac768bac9817b41b81ffdc9deb19c1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 937216044578548604, guid: 91ac768bac9817b41b81ffdc9deb19c1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 937216044578548604, guid: 91ac768bac9817b41b81ffdc9deb19c1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 937216044578548604, guid: 91ac768bac9817b41b81ffdc9deb19c1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 937216044578548604, guid: 91ac768bac9817b41b81ffdc9deb19c1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 937216044578548604, guid: 91ac768bac9817b41b81ffdc9deb19c1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 937216044578548604, guid: 91ac768bac9817b41b81ffdc9deb19c1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 937216044578548604, guid: 91ac768bac9817b41b81ffdc9deb19c1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1777914842337246233, guid: 91ac768bac9817b41b81ffdc9deb19c1, type: 3}
+      propertyPath: m_Name
+      value: FirePoint
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 91ac768bac9817b41b81ffdc9deb19c1, type: 3}
+--- !u!4 &513502081645738611 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 937216044578548604, guid: 91ac768bac9817b41b81ffdc9deb19c1, type: 3}
+  m_PrefabInstance: {fileID: 730139951157235983}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2550268505831133975
 PrefabInstance:
   m_ObjectHideFlags: 0

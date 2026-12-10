@@ -28,6 +28,14 @@ public class FinalBossCombat : Enemy {
     [SerializeField] private float slamRadius = 1.5f;
     [SerializeField] private float slamCooldown = 5f;
 
+    [Header("Ground Slam Jump")]
+    [SerializeField] private float jumpHeight = 1.5f;
+    [SerializeField] private float jumpUpTime = 0.35f;
+    [SerializeField] private float jumpHangTime = 0.15f;
+    [SerializeField] private float jumpDownTime = 0.20f;
+
+    private Coroutine jumpRoutine;
+
     [Header("Basic Melee")]
     [SerializeField] private int meleeDamage = 2;
     [SerializeField] private float meleeRange = 0.8f;
@@ -267,6 +275,46 @@ public class FinalBossCombat : Enemy {
 
     public void DealGroundSlamDamage() {
         DealDirectDamage(slamDamage, slamRadius);
+    }
+
+    // Call this from an animation event at the start of the GroundSlam clip
+    public void StartSlamJump() {
+        if (jumpRoutine != null) {
+            return;
+        }
+
+        jumpRoutine = StartCoroutine(SlamJump());
+    }
+
+    private IEnumerator SlamJump() {
+        Vector3 start = transform.position;
+        Vector3 peak = start + Vector3.up * jumpHeight;
+
+        // Rise, easing out so it slows near the top
+        float t = 0f;
+
+        while (t < jumpUpTime) {
+            t += Time.deltaTime;
+            float p = Mathf.Clamp01(t / Mathf.Max(jumpUpTime, 0.01f));
+            transform.position = Vector3.Lerp(start, peak, 1f - (1f - p) * (1f - p));
+            yield return null;
+        }
+
+        transform.position = peak;
+        yield return new WaitForSeconds(jumpHangTime);
+
+        // Drop, easing in so it speeds up into the slam
+        t = 0f;
+
+        while (t < jumpDownTime) {
+            t += Time.deltaTime;
+            float p = Mathf.Clamp01(t / Mathf.Max(jumpDownTime, 0.01f));
+            transform.position = Vector3.Lerp(peak, start, p * p);
+            yield return null;
+        }
+
+        transform.position = start;
+        jumpRoutine = null;
     }
 
     private void DealDirectDamage(int damage, float range) {

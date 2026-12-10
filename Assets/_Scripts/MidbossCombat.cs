@@ -33,7 +33,7 @@ public class MidbossCombat : Enemy {
     [SerializeField] private float jumpHangTime = 0.15f;
     [SerializeField] private float jumpDownTime = 0.20f;
 
-private Coroutine jumpRoutine;
+    private Coroutine jumpRoutine;
 
     [Header("Basic Melee")]
     [SerializeField] private int meleeDamage = 2;

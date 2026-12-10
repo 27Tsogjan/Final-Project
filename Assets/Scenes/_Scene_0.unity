@@ -179,75 +179,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dba8fc4ad219c3a409fce2f9e7ecedd6, type: 3}
---- !u!1001 &538648995
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1306780011349970968, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1306780011349970968, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2710202199312586976, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
-      propertyPath: m_Name
-      value: big_zombie_idle_anim_f0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2710202199312586979, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
-      propertyPath: m_RootOrder
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 2710202199312586979, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2710202199312586979, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2710202199312586979, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2710202199312586979, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2710202199312586979, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2710202199312586979, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2710202199312586979, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2710202199312586979, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2710202199312586979, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2710202199312586979, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6939745778694346131, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
-      propertyPath: speed
-      value: 10
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a93ba299904f75640ae2820bcdd67f37, type: 3}
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
@@ -426,7 +357,7 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0.003, y: 0, z: 0}
---- !u!1001 &4309441045741982223
+--- !u!1001 &2037905236
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -439,11 +370,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4309441045581582619, guid: da9404f4e56c78840af4abf54cc7ff5d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.55
+      value: 3.1562054
       objectReference: {fileID: 0}
     - target: {fileID: 4309441045581582619, guid: da9404f4e56c78840af4abf54cc7ff5d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.86
+      value: -0.27324677
       objectReference: {fileID: 0}
     - target: {fileID: 4309441045581582619, guid: da9404f4e56c78840af4abf54cc7ff5d, type: 3}
       propertyPath: m_LocalPosition.z
