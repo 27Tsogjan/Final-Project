@@ -163,7 +163,7 @@ MonoBehaviour:
   facePlayer: 1
   faceRange: 5
   spriteFacesRight: 1
-  wander: 0
+  wander: 1
   wanderRadius: 2
   stopDistance: 4
   pauseRange: {x: 1, y: 3}

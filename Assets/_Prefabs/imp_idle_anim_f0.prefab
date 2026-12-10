@@ -167,7 +167,7 @@ MonoBehaviour:
     quantity: 1
     dropChance: 15
   healthBar: {fileID: 8731543346742659196}
-  facePlayer: 0
+  facePlayer: 1
   faceRange: 5
   spriteFacesRight: 1
   wander: 1
@@ -198,6 +198,7 @@ MonoBehaviour:
   - label: Attack 1
     prefab: {fileID: 5719705865855501834, guid: d2487fcb6d6184a49b95cd224c27d91a, type: 3}
     aim: 0
+    yOffset: 0
     distance: 0.7
     rotationOffset: 0
     scale: 1

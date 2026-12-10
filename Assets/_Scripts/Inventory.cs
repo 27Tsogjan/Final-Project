@@ -261,10 +261,13 @@ public class Inventory : MonoBehaviour
             }
 
             if (!used) {
+                ShowError("Your health is already full.");
                 return false;
             }
 
+            string potionName = potion.name;
             RemoveItem(stack);
+            ShowMessage("Used " + potionName + "!");
 
             MidBoss midBoss = FindObjectOfType<MidBoss>();
 
@@ -333,6 +336,8 @@ public class Inventory : MonoBehaviour
             SoundManager.Instance.Play(equipSFX);
         }
 
+        ShowMessage("Equipped " + item.name + "!");
+
         return true;
     }
 
@@ -380,6 +385,18 @@ public class Inventory : MonoBehaviour
 
         if (menu != null) {
             menu.RefreshInventory();
+        }
+    }
+
+    private void ShowMessage(string message) {
+        if (PickupNotification.Instance != null) {
+            PickupNotification.Instance.ShowNotification(message);
+        }
+    }
+
+    private void ShowError(string message) {
+        if (FeedbackNotification.Instance != null) {
+            FeedbackNotification.Instance.ShowMessage(message);
         }
     }
 }

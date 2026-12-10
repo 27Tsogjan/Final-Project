@@ -308,13 +308,19 @@ public abstract class Enemy : MonoBehaviour, IDamageable
         if (Health <= 0) {
             isDead = true;
             Debug.Log("Enemy defeated! Calling DropMonsterItems()");
-            DropMonsterItems();
+
+            string drops = DropMonsterItems();
 
             if (Inventory.Singleton != null && g > 0) {
-            Inventory.Singleton.AddGold(g);
-            Debug.Log(name + " dropped " + g + " gold");
+                Inventory.Singleton.AddGold(g);
+                Debug.Log(name + " dropped " + g + " gold");
+                drops += (drops.Length > 0 ? ", " : "") + g + " gold";
             }
 
+            if (drops.Length > 0 && PickupNotification.Instance != null) {
+                PickupNotification.Instance.ShowNotification("Received " + drops + "!");
+            }
+            
             // Midboss event upon defeat
             MidbossCombat midboss = GetComponent<MidbossCombat>();
             if (midboss != null) {
@@ -331,17 +337,20 @@ public abstract class Enemy : MonoBehaviour, IDamageable
         }
     }
 
-    private void DropMonsterItems() {
+    private string DropMonsterItems() {
         Debug.Log("DropMonsterItems called! Drop count: " + monsterDrops.Count);
+
         if (Inventory.Singleton == null) {
             Debug.LogError("Monster drop failed: Inventory.Singleton is null!");
-            return;
+            return "";
         }
+
+        string received = "";
 
         foreach (MonsterDrop drop in monsterDrops) {
             Debug.Log("Checking drop: " + drop.item + " | Chance: " + drop.dropChance);
+
             if (drop.item == null || drop.quantity <= 0) {
-                Debug.Log("Checking drop: " + drop.item + " | Chance: " + drop.dropChance);
                 Debug.LogWarning("Monster drop skipped: Missing item or invalid quantity.");
                 continue;
             }
@@ -360,7 +369,14 @@ public abstract class Enemy : MonoBehaviour, IDamageable
             Debug.Log(added
                 ? drop.item.name + " successfully added to inventory!"
                 : drop.item.name + " failed to add to inventory!");
+
+            if (added) {
+                string label = drop.quantity > 1 ? drop.item.name + " x" + drop.quantity : drop.item.name;
+                received += (received.Length > 0 ? ", " : "") + label;
+            }
         }
+
+        return received;
     }
 
     // Shows or hides the enemy's health bar (used by the mimic until it wakes up)

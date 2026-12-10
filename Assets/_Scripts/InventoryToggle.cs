@@ -320,40 +320,43 @@ private void UpdateActionButtons()
         }
     }
 
-private void SellSelectedItem()
-{
-    if (Inventory.Singleton == null ||
-        selectedItem == null ||
-        selectedItem.myItem == null)
-        return;
+    private void SellSelectedItem() {
+        if (Inventory.Singleton == null || selectedItem == null || selectedItem.myItem == null) {
+            return;
+        }
 
-    Item data = selectedItem.myItem;
+        Item data = selectedItem.myItem;
 
-    if (data.category == ItemCategory.KeyItems || data.sellPrice <= 0)
-        return;
+        if (data.category == ItemCategory.KeyItems || data.sellPrice <= 0) {
+            if (FeedbackNotification.Instance != null) {
+                FeedbackNotification.Instance.ShowMessage(data.name + " can't be sold.");
+            }
+            return;
+        }
 
-    Inventory.Singleton.AddGold(data.sellPrice);
+        // Grab these before the item is removed
+        string itemName = data.name;
+        int price = data.sellPrice;
 
-    Inventory.Singleton.RemoveItem(selectedItem);
+        Inventory.Singleton.AddGold(price);
+        Inventory.Singleton.RemoveItem(selectedItem);
 
-    // If the stack is empty, clear the selection.
-    if (selectedItem.quantity <= 0)
-    {
-        selectedItem = null;
-        ClearDetails();
-    }
-    else
-    {
-        // Update the displayed quantity immediately.
-        if (detailsQuantity != null)
-        {
+        if (PickupNotification.Instance != null) {
+            PickupNotification.Instance.ShowNotification("Sold " + itemName + " for " + price + " gold!");
+        }
+
+        // If the stack is empty, clear the selection.
+        if (selectedItem.quantity <= 0) {
+            selectedItem = null;
+            ClearDetails();
+        }
+        else if (detailsQuantity != null) {
             detailsQuantity.text = "Quantity: " + selectedItem.quantity;
         }
-    }
 
-    RefreshInventory();
-    UpdateGold();
-}
+        RefreshInventory();
+        UpdateGold();
+    }
     private void UpdateGold() {
         if (goldText != null && Inventory.Singleton != null) {
             goldText.text = Inventory.Singleton.gold.ToString();
