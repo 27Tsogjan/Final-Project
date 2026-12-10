@@ -544,8 +544,8 @@ MonoBehaviour:
   - {fileID: 3046610714087030334, guid: 3ddf135b6dde89e43b27f7a829024a1c, type: 3}
   spawnPoint: {fileID: 2026328524}
   label: {fileID: 0}
-  knightPortrait: {fileID: 0}
-  archerPortrait: {fileID: 0}
+  knightPortrait: {fileID: 4058702375957128760, guid: dba8fc4ad219c3a409fce2f9e7ecedd6, type: 3}
+  archerPortrait: {fileID: 3046610714087030334, guid: 3ddf135b6dde89e43b27f7a829024a1c, type: 3}
 --- !u!4 &723040786
 Transform:
   m_ObjectHideFlags: 0
@@ -755,7 +755,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1490857415, guid: ba38d073fd3fc1d44b1421c0677c2113, type: 3}
       propertyPath: m_RootOrder
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3976121803434775798, guid: ba38d073fd3fc1d44b1421c0677c2113, type: 3}
       propertyPath: m_Pivot.x

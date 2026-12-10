@@ -28,8 +28,13 @@ public class LoadCharacters : MonoBehaviour
 
         Debug.Log("Selected character index: " + selectedCharacter);
         Debug.Log("Selected prefab: " + characterPrefabs[selectedCharacter].name);
-        knightPortrait.SetActive(selectedCharacter == 0);
-        archerPortrait.SetActive(selectedCharacter == 1);
+        if (knightPortrait != null) {
+            knightPortrait.SetActive(selectedCharacter == 0);
+        }
+        if (archerPortrait != null) {
+            archerPortrait.SetActive(selectedCharacter == 1);
+        }
+
 
         Debug.Log("Knight portrait: " + knightPortrait.name + " active=" + knightPortrait.activeSelf, knightPortrait);
         Debug.Log("Archer portrait: " + archerPortrait.name + " active=" + archerPortrait.activeSelf, archerPortrait);
