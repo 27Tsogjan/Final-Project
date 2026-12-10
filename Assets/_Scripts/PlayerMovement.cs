@@ -60,21 +60,33 @@ public class PlayerMovement : MonoBehaviour
         rb.velocity = new Vector3(moveX, moveY, 0).normalized * moveSpeed;
     }
 
-    public void Freeze(float duration) {
+    public void Freeze(float duration, bool iceLook = false) {
         if (freezeCoroutine != null) {
             StopCoroutine(freezeCoroutine);
         }
 
-        freezeCoroutine = StartCoroutine(FreezePlayer(duration));
+        // Always clear the blue tint first, so an interrupted freeze can't leave it on
+        HitEffect.SetFrozen(gameObject, false);
+
+        freezeCoroutine = StartCoroutine(FreezePlayer(duration, iceLook));
     }
 
-    private IEnumerator FreezePlayer(float duration) {
+    private IEnumerator FreezePlayer(float duration, bool iceLook) {
         isFrozen = true;
         rb.velocity = Vector3.zero;
+
+        if (iceLook) {
+            HitEffect.SetFrozen(gameObject, true);
+        }
 
         yield return new WaitForSeconds(duration);
 
         isFrozen = false;
+
+        if (iceLook) {
+            HitEffect.SetFrozen(gameObject, false);
+        }
+
         freezeCoroutine = null;
     }
 }

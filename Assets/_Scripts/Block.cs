@@ -67,6 +67,8 @@ public class Block : MonoBehaviour
                 shieldHitbox.gameObject.SetActive(IsBlocking);
             }
         }
+        HitEffect.SetReducedDamage(gameObject, IsBlocking);
+
     }
 
     private void LateUpdate() {

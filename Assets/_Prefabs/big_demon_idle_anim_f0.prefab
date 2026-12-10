@@ -191,9 +191,9 @@ MonoBehaviour:
   biteCooldown: 4
   _grenade: {fileID: 4356927579339891448, guid: e4662be7f30e332499903b6da8f7a559, type: 3}
   grenadeRange: 5
-  grenadeCooldown: 6
+  grenadeCooldown: 60
   iceRange: 8
-  iceCooldown: 8
+  iceCooldown: 80
   iceProjectilePrefab: {fileID: 4918495303741604309, guid: 5d5f340c58a74d546a9b576cf72dc9bc, type: 3}
   iceFirePoint: {fileID: 513502081645738611}
   audioSource: {fileID: 0}

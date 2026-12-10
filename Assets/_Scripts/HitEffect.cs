@@ -6,11 +6,13 @@ public class HitEffect : MonoBehaviour
 {
     public Color flashColor = new Color(1f, 0.25f, 0.25f, 1f);
     public Color frozenTint = new Color(0.45f, 0.75f, 1f, 1f);
+    public Color reducedDamageTint = new Color(0.9f, 0.35f, 1f, 1f);
     public float duration = 0.15f;
 
     private Dictionary<SpriteRenderer, Color> originals = new Dictionary<SpriteRenderer, Color>();
     private bool flashing;
     private bool frozen;
+    private bool reducedDamage;
     private Coroutine running;
 
     private static HitEffect Get(GameObject target) {
@@ -33,6 +35,10 @@ public class HitEffect : MonoBehaviour
         Get(target).ApplyFrozen(on);
     }
 
+    public static void SetReducedDamage(GameObject target, bool on) {
+        Get(target).ApplyReducedDamage(on);
+    }
+
     public void Flash() {
         if (!gameObject.activeInHierarchy) {
             return;
@@ -52,6 +58,12 @@ public class HitEffect : MonoBehaviour
     public void ApplyFrozen(bool on) {
         Capture();
         frozen = on;
+        Apply();
+    }
+
+    public void ApplyReducedDamage(bool on) {
+        Capture();
+        reducedDamage = on;
         Apply();
     }
 
@@ -101,6 +113,9 @@ public class HitEffect : MonoBehaviour
             }
             else if (frozen) {
                 c = new Color(c.r * frozenTint.r, c.g * frozenTint.g, c.b * frozenTint.b, c.a);
+            }
+            else if (reducedDamage) {
+                c = new Color(c.r * reducedDamageTint.r, c.g * reducedDamageTint.g, c.b * reducedDamageTint.b, c.a);
             }
 
             pair.Key.color = c;

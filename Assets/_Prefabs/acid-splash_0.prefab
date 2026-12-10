@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 5577953823420608209}
   - component: {fileID: 5577953823420608208}
   - component: {fileID: 5825271742103075529}
-  - component: {fileID: -2987663195431303630}
   - component: {fileID: -4823821588583681912}
+  - component: {fileID: 5307133297691062255}
   m_Layer: 0
   m_Name: acid-splash_0
   m_TagString: Untagged
@@ -125,20 +125,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 120
   m_CollisionDetection: 0
---- !u!64 &-2987663195431303630
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5577953823420608047}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
 --- !u!114 &-4823821588583681912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -152,3 +138,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lifetime: 3
+  damageInterval: 0.5
+  fallbackDamage: 3
+--- !u!65 &5307133297691062255
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5577953823420608047}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1.84, y: 1.16, z: 0.2}
+  m_Center: {x: 0, y: 0, z: 0}

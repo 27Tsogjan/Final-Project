@@ -48,7 +48,7 @@ public class IceProjectile : MonoBehaviour {
                 target.Damage(damage);
             }
 
-            movement.Freeze(freezeDuration);
+            movement.Freeze(freezeDuration, true);
         }
 
         Destroy(gameObject);
