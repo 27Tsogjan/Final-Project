@@ -155,13 +155,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 20
-  speed: 2
+  speed: 3
   g: 100
   attackStartDelay: 1.5
   monsterDrops: []
   healthBar: {fileID: 7708503649298778109}
   facePlayer: 1
-  faceRange: 5
+  faceRange: 2
   spriteFacesRight: 1
   wander: 1
   wanderRadius: 2

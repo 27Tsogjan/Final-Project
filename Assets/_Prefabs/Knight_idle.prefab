@@ -257,7 +257,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   blockKey: 114
   damageReduction: 0.5
-  shieldPrefab: {fileID: 1866611126901552495, guid: 7c25ed572f0951543a7dfdc339ca6916, type: 3}
+  shieldPrefab: {fileID: 1672061837584922115, guid: 7c25ed572f0951543a7dfdc339ca6916, type: 3}
   shieldDistance: 0.5
   shieldOffsetY: -0.25
   shieldHitbox: {fileID: 8338462041473915249}
