@@ -332,5 +332,7 @@ The following third-party assets were used in the development of Vengeance:
 | Music | [Running Out of Time (looping)](https://opengameart.org/content/running-out-of-time-looping) | Eric Matyas |
 | Music | [Three Western Desert-like Tracks](https://opengameart.org/content/three-western-desert-like-tracks) | Bockanator |
 | Sound effects | [Free UI Click Sound Pack](https://assetstore.unity.com/packages/audio/sound-fx/free-ui-click-sound-pack-244644) | SwishSwoosh |
+| Animations | [Free pixel art effect library](https://pixelfx.io/effects/) | PixelFx Studio |
+| Shields | [Shield Pack #1](https://tekilor.itch.io/pixel-shield-pack-1) | Tekila |
 
 All third-party assets belong to their respective creators and are used according to their applicable licenses.
