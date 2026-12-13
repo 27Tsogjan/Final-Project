@@ -1201,7 +1201,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: VENGENCE
+  m_text: VENGEANCE
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0113b88be4b727f4cb42500891c47ebf, type: 2}
   m_sharedMaterial: {fileID: -8326217297857597141, guid: 0113b88be4b727f4cb42500891c47ebf, type: 2}
