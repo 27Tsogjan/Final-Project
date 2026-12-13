@@ -76,3 +76,16 @@ crashlytics-build.properties
 
 # MacOS metadata file
 .DS_Store
+
+# Third-party and excluded folders
+# Third-party and excluded folders
+Assets/Downloaded_Assets/
+Assets/Downloaded_Assets.meta
+Assets/Free UI Click Sound Effects Pack/
+Assets/Free UI Click Sound Effects Pack.meta
+Assets/Icons/
+Assets/Icons.meta
+Assets/Items/
+Assets/Items.meta
+Assets/Sound/
+Assets/Sound.meta
