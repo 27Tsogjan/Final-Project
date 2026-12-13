@@ -247,6 +247,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6f93ca5d1c01a441aac8348b9d6e7f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isCheckpoint: 0
   entryPoint: {fileID: 6406304082949104927}
   entryLeft: {fileID: 6406304082949104927}
   entryRight: {fileID: 6406304082949104927}
@@ -263,10 +264,16 @@ MonoBehaviour:
   obstacleCheckSize: 0.6
   minGoldReward: 10
   maxGoldReward: 25
-  disableClearNotification: 1
+  disableClearNotification: 0
   clearNotificationMessage: You cleared the room!
   midbossNotificationMessage: You defeated the Midboss! You got the Demon Lord Room
     Key.
+  lockUntilBossDefeated: 1
+  boss: {fileID: 9216699526805536567}
+  lockedMessage: The doors are sealed. Defeat the boss!
+  unlockedMessage: 
+  roomMusic: {fileID: 8300000, guid: bf0d026268a642c4f8a1996cb3012c68, type: 3}
+  resumeMusicWhenCleared: 0
   itemRewardChance: 100
   possibleRewardItems: []
   minItemQuantity: 1
@@ -3122,3 +3129,14 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4309441045581582619, guid: da9404f4e56c78840af4abf54cc7ff5d, type: 3}
   m_PrefabInstance: {fileID: 2311874586434228345}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &9216699526805536567 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -2306644745634746546, guid: da9404f4e56c78840af4abf54cc7ff5d, type: 3}
+  m_PrefabInstance: {fileID: 2311874586434228345}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 404e559ea3d5e459492dcf6f99136eb0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

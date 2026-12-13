@@ -18,6 +18,15 @@ public class RoomDoor : Interactable
     }
 
     public override void Interact() {
+        Room room = GetComponentInParent<Room>();
+
+        if (room != null && room.IsLocked) {
+            if (FeedbackNotification.Instance != null) {
+                FeedbackNotification.Instance.ShowMessage(room.lockedMessage);
+            }
+            return;
+        }
+        
         if (RoomManager.Instance == null) {
             Debug.LogWarning("RoomDoor: no RoomManager in the scene.");
             return;

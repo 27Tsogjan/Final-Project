@@ -40,6 +40,18 @@ public class Room : MonoBehaviour
     public string clearNotificationMessage = "You cleared the room!";
     public string midbossNotificationMessage = "You defeated the Midboss! You got the Demon Lord Room Key.";
 
+    [Header("Boss Room")]
+    public bool lockUntilBossDefeated = false;
+    public Enemy boss;
+    public string lockedMessage = "The doors are sealed. Defeat the boss!";
+    public string unlockedMessage = "The doors are open.";
+
+    [Header("Music")]
+    public AudioClip roomMusic;
+    public bool resumeMusicWhenCleared = true;
+
+    public bool IsLocked { get; private set; }
+
     [Range(0, 100)]
     public int itemRewardChance = 100;
 
@@ -222,6 +234,50 @@ public class Room : MonoBehaviour
             case DoorSide.Right: return DoorSide.Left;
             case DoorSide.Top: return DoorSide.Bottom;
             default: return DoorSide.Top;
+        }
+    }
+
+    private void Awake() {
+        IsLocked = lockUntilBossDefeated && boss != null;
+        PlayRoomMusic();
+    }
+
+    private void PlayRoomMusic() {
+        if (SoundManager.Instance == null) {
+            return;
+        }
+
+        // Rooms without their own track fall back to the normal exploration music
+        AudioClip clip = roomMusic;
+
+        if (clip == null && GameManager.Instance != null) {
+            clip = GameManager.Instance.explorationMusic;
+        }
+
+        if (clip != null) {
+            SoundManager.Instance.PlayMusic(clip);
+        }
+    }
+
+    private void Update() {
+        if (!IsLocked) {
+            return;
+        }
+
+        // Still alive: stay locked
+        if (boss != null && boss.Health > 0) {
+            return;
+        }
+
+        IsLocked = false;
+
+        if (FeedbackNotification.Instance != null && !string.IsNullOrEmpty(unlockedMessage)) {
+            FeedbackNotification.Instance.ShowMessage(unlockedMessage);
+        }
+
+        if (resumeMusicWhenCleared && GameManager.Instance != null &&
+            GameManager.Instance.explorationMusic != null && SoundManager.Instance != null) {
+            SoundManager.Instance.PlayMusic(GameManager.Instance.explorationMusic);
         }
     }
 }
