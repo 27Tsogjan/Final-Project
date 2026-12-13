@@ -336,3 +336,5 @@ The following third-party assets were used in the development of Vengeance:
 | Shields | [Shield Pack #1](https://tekilor.itch.io/pixel-shield-pack-1) | Tekila |
 
 All third-party assets belong to their respective creators and are used according to their applicable licenses.
+
+**Note on Assets:** To respect third-party licensing and redistribution terms, raw third-party asset folders (`Downloaded_Assets`, `Free UI Click Sound Effects Pack`, `Icons`, `Items`, and `Sound`) are excluded from this repository via `.gitignore`.
